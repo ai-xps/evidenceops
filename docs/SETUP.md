@@ -18,4 +18,6 @@ uv run alembic upgrade head
 uv run uvicorn evidenceops.api.app:create_app --factory --port 8080
 ```
 
+The durable local review path is Compose Postgres with `EVIDENCEOPS_CHECKPOINTER=postgres`, as set in `docker-compose.yml` for the API service. Unit tests keep `EVIDENCEOPS_CHECKPOINTER=memory`. Memory checkpoints are not restart-safe.
+
 Live HIP/CTKG tests are marked `live` and skip unless those services are healthy.

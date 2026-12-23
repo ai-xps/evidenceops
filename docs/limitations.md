@@ -4,10 +4,11 @@
 - Default runs use mock HIP and CTKG adapters.
 - Mock mode uses `reference_synthetic`, not the claim-support lab.
 - A same-process or same-model verifier is a critique pass, not independent clinical validation.
-- Native-model evidence is local Ollama `gemma3:4b`, one SYN-042 demo plus a four-case paired subset.
+- Native-model evidence is local Ollama `gemma3:4b`. The historical four-case paired subset used an unfair A baseline. The fair 32-case, 3-repeat rerun scored 21/96 for A, B, C and D.
 - Hermes evidence is local isolated `gpt-oss:20b`. Nous auth still requires relogin.
 - `gemma3:4b` cannot drive Hermes tools. `qwen3:8b` is below the Hermes 64K context minimum.
 - AWS CLI was absent during implementation. Terraform is prepare-only.
 - HIP has no retrieve-only HTTP route. Live mode maps `/ask` citations and ignores the answer.
 - CTKG `/normalise` returns no candidates.
-- Offline A/B/C/D numbers are mock measurements. Native paired numbers are a small local sample.
+- Offline A/B/C/D numbers are mock measurements. Native paired numbers remain a local sample, not a clinical result.
+- Memory checkpoints are not restart-safe. Durable review uses the Compose Postgres operator path.

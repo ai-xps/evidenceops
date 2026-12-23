@@ -1,17 +1,38 @@
 # Implementation status
 
-M0 re-audit: 23 December 2026. Local working tree is dirty and ahead of public `main` `e587218`.
+Post-publication reconciliation: 23 December 2026. Public `main` is `a5fd8f66851902aac2c2eb1e8e0d693ce497a213`. The local checkout matched that commit and was clean at Stage 0.
+
+Historical M0 notes that described a dirty tree ahead of `e587218` remain in [READINESS_AUDIT.md](READINESS_AUDIT.md). They are no longer the current status.
 
 | Stage | Status | Evidence |
 | --- | --- | --- |
-| M0 / E0 audit | Done for this dirty checkout | [READINESS_AUDIT.md](READINESS_AUDIT.md), [ENVIRONMENT.md](ENVIRONMENT.md) |
-| Mock scaffold and API slice | Done | demo C-17 `contradicted`; 57 passed / 3 skipped without Postgres URL |
-| E20 review durability | Partial | Postgres restart tests passed when the URL is set; process default remains memory |
-| E18 native model runtime | Partial | Ollama adapter and genuine calls exist; MLX is not wired; default remains mock |
-| E19 Hermes isolation | Partial | local genuine invocation recorded; Nous auth still blocked |
-| E21 model benchmark | Partial | 4-case native subset recorded; A vs C is not yet a fair quality comparison |
-| E22 release gates | Partial | local tests passed; public `main` does not contain the uncommitted work |
-| E23 portfolio pack | Partial | some docs updated; README still needs a clean-checkout verification of the dirty tree |
+| M0 / E0 audit | Historical snapshot preserved | [READINESS_AUDIT.md](READINESS_AUDIT.md) |
+| Mock scaffold and API slice | Done | C-17 `contradicted`; credential-free demo |
+| E20 review durability | Partial | Postgres restart tests exist; Compose uses Postgres checkpoints; process/CI default remains memory |
+| E18 native model runtime | Partial | Genuine Ollama `gemma3:4b` calls recorded; MLX unwired; default remains mock |
+| E19 Hermes isolation | Partial | Genuine local `gpt-oss:20b` invocation recorded; Nous auth still `invalid_grant` |
+| E21 model benchmark | In progress | Fair native A/B/C/D all 21/96; null multi-agent gain; token totals not aggregated |
+| E22 release gates | In progress | Local mock/Postgres tests pass; live HIP/CTKG and native quality remain separate |
+| E23 portfolio pack | In progress | Docs must match `a5fd8f6` and later verified runs |
 | M6 AWS | Not started | prepare-only; $0 spend |
 
-Next action: keep mock default, make durable review the documented local path, and replace variant A with a fair model-backed single-agent baseline before claiming a multi-agent result.
+Public CI run [#3](https://github.com/ai-xps/evidenceops/actions/runs/51426659365) and docs run [#3](https://github.com/ai-xps/evidenceops/actions/runs/51426659186) succeeded on `a5fd8f6`. CI uses mocks. It does not execute native-model or Hermes benchmarks and does not deploy AWS.
+
+Stage 0 local baseline on `a5fd8f6`:
+
+- `uv run ruff check src tests scripts evals`: passed
+- `uv run mypy src/evidenceops`: 73 files, no issues
+- `uv run pytest -q`: 57 passed, 3 skipped without Postgres URL
+- Postgres URL set: 60 passed
+- README check and mock demo: passed, C-17 `contradicted`
+
+After fairness and durability tests:
+
+- `uv run pytest -q`: 63 passed, 4 skipped without Postgres URL
+- Postgres URL set: 67 passed
+- Fair mock comparison: A/B/C/D 32/32; A0 ablation 29/32
+- Fair native comparison: A/B/C/D 21/96
+
+Fair native report recorded: A/B/C/D all 21/96. Live HIP/CTKG health checks on ports 8000/8001 were blocked in this environment.
+
+Next action: keep E21–E23 in progress until token/citation aggregates, live adapter contracts, and remaining release gates have evidence.

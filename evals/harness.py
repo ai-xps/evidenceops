@@ -112,10 +112,15 @@ def run_scenario(scenario: dict[str, Any], *, variant: str = "C") -> dict[str, A
         passed = bool(outcome_ok and route_ok and same and review_ok and injection_ok)
         return {
             "scenario_id": scenario["id"],
+            "family": family,
             "split": scenario["split"],
             "passed": passed,
             "outcome": response.outcome,
+            "expected_outcome": scenario["expected_outcome"],
             "route": response.execution_plan.route,
+            "status": task.status,
+            "roles_invoked": list(response.execution_plan.roles_invoked),
+            "citations": len(response.citations),
             "adapter": {
                 "selected_tools": ["search_evidence"],
                 "claimed_success": response.outcome not in {"abstained"},

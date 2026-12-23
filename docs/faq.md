@@ -10,7 +10,7 @@ HIP `/ask` generates text. EvidenceOps treats only citations as evidence.
 The live `/normalise` contract does not include them. Inventing candidates would fake certainty.
 
 **Why is Nous Hermes not the recorded genuine run?**  
-Nous auth currently requires relogin. The isolated worker used local Ollama `gpt-oss:20b` instead. Install status alone is never a Hermes pass.
+Nous Portal is not logged in. The isolated worker used local Ollama `gpt-oss:20b` instead. Install status alone is never a Hermes pass.
 
 **Why 404 for another tenant's task?**  
 A 403 would confirm that the task exists.

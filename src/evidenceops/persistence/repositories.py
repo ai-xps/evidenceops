@@ -341,28 +341,39 @@ class Repository:
         execution.runtime_json = runtime
 
     def save_model_call(self, payload: dict[str, Any]) -> None:
-        self.session.add(
-            ModelCallRow(
-                id=new_id(),
-                execution_id=str(payload.get("execution_id") or ""),
-                role=str(payload.get("role") or ""),
-                worker_mode=str(payload.get("worker_mode") or ""),
-                provider=str(payload.get("provider") or ""),
-                model=str(payload.get("model") or ""),
-                prompt_version=str(payload.get("prompt_version") or ""),
-                prompt_hash=str(payload.get("prompt_hash") or ""),
-                request_id=str(payload.get("request_id") or ""),
-                finish_reason=str(payload.get("finish_reason") or ""),
-                input_tokens=payload.get("input_tokens"),
-                output_tokens=payload.get("output_tokens"),
-                latency_ms=float(payload.get("latency_ms") or 0.0),
-                retries=int(payload.get("retries") or 0),
-                status=str(payload.get("status") or "ok"),
-                payload_json=payload,
-            )
+        row = ModelCallRow(
+            id=new_id(),
+            execution_id=str(payload.get("execution_id") or ""),
+            role=str(payload.get("role") or ""),
+            worker_mode=str(payload.get("worker_mode") or ""),
+            provider=str(payload.get("provider") or ""),
+            model=str(payload.get("model") or ""),
+            prompt_version=str(payload.get("prompt_version") or ""),
+            prompt_hash=str(payload.get("prompt_hash") or ""),
+            request_id=str(payload.get("request_id") or ""),
+            finish_reason=str(payload.get("finish_reason") or ""),
+            input_tokens=payload.get("input_tokens"),
+            output_tokens=payload.get("output_tokens"),
+            latency_ms=float(payload.get("latency_ms") or 0.0),
+            retries=int(payload.get("retries") or 0),
+            status=str(payload.get("status") or "ok"),
+            payload_json=payload,
         )
+        # Model telemetry may be recorded while a prior evidence flush is still active.
+        # Adding after flush ends keeps the row persisted without a Session.add-during-flush warning.
+        if self.session._flushing:  # noqa: SLF001
+            pending = self.session.info.setdefault("pending_model_calls", [])
+            pending.append(row)
+            return
+        self.session.add(row)
+
+    def flush_pending_model_calls(self) -> None:
+        pending = self.session.info.pop("pending_model_calls", [])
+        for row in pending:
+            self.session.add(row)
 
     def list_model_calls(self, execution_id: str) -> list[ModelCallRow]:
+        self.flush_pending_model_calls()
         stmt = select(ModelCallRow).where(ModelCallRow.execution_id == execution_id)
         return list(self.session.scalars(stmt))
 

@@ -12,7 +12,7 @@ Public repository: `https://github.com/ai-xps/evidenceops`
 
 EvidenceOps shows whether a claim about a fictional Northmere case is supported by cited teaching evidence, with policy, traces, and human review.
 
-Status on 23 December 2026: mock-by-default local slice remains the default. Genuine local Ollama native-model and isolated Hermes runs are recorded separately. Live HIP/CTKG adapters stay unused unless explicitly enabled. AWS work is prepare-only. This is not production-ready and not clinically validated.
+Status on 23 December 2026: public `main` is `a5fd8f6`. Mock-by-default remains the default. Genuine local Ollama native-model and isolated Hermes runs are recorded separately. Live HIP/CTKG adapters stay unused unless explicitly enabled. AWS work is prepare-only. This is not production-ready and not clinically validated.
 
 ## Capabilities and non-goals
 
@@ -45,6 +45,16 @@ uv run python scripts/demo.py
 
 The demo runs SYN-042 / C-17 in mock mode and should print outcome `contradicted`.
 
+Durable human-review restart requires Compose Postgres checkpoints:
+
+```bash
+docker compose up -d postgres
+uv run alembic upgrade head
+EVIDENCEOPS_CHECKPOINTER=postgres uv run uvicorn evidenceops.api.app:create_app --factory --port 8080
+```
+
+`docker compose up` for the API service already sets `EVIDENCEOPS_CHECKPOINTER=postgres`. Memory checkpoints used by unit tests are not restart-safe.
+
 ## Architecture
 
 One FastAPI service owns orchestration, policy, persistence, and evaluation. Graph nodes never call HIP or CTKG directly. Every tool call goes through `tools/gateway.py`.
@@ -53,7 +63,7 @@ Details: [docs/architecture.md](docs/architecture.md).
 
 ## Orchestration
 
-Variants A/B/C/D share one compiled graph. Default variant C fans out evidence retrieval and terminology analysis, then assesses and verifies.
+Variants A/B/C/D share one compiled graph and the same verifier/review envelope. Default variant C fans out evidence retrieval and terminology analysis, then assesses and verifies. A is a single evidence worker. A0 is a labelled no-verifier ablation and is not a primary baseline.
 
 Details: [docs/orchestration.md](docs/orchestration.md).
 
@@ -241,7 +251,7 @@ EVIDENCEOPS_HERMES_LOCAL=1 HERMES_MODEL=gpt-oss:20b \
   uv run python scripts/run_hermes_demo.py
 ```
 
-Recorded results: [docs/RESULTS.md](docs/RESULTS.md). Mock, native-model, and Hermes denominators stay separate.
+Recorded results: [docs/RESULTS.md](docs/RESULTS.md). Mock, native-model, and Hermes denominators stay separate. The historical four-case native table is unfair; the current fair native comparison is a null 21/96 result for A/B/C/D.
 
 ## Security
 

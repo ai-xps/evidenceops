@@ -1,6 +1,16 @@
 # Readiness audit — AI-XPS EvidenceOps
 
-M0 re-audit date: 23 December 2026. This file records the current local checkout, not the public `main` snapshot and not the original empty-workspace E0 notes.
+## Post-publication reconciliation
+
+Public `main` is now `a5fd8f66851902aac2c2eb1e8e0d693ce497a213`, published as “Publish local model, Hermes, durable review, and M0 audit evidence.” GitHub CI run [#3](https://github.com/ai-xps/evidenceops/actions/runs/51426659365) succeeded. The M0 sections below remain the dated dirty-tree snapshot taken before that publication. They are historical provenance, not the current checkout state.
+
+Stage 0 on 23 December 2026 found local `main` clean and identical to `origin/main` at `a5fd8f6`. Subsequent local work added a fair primary A baseline and a pre-registered expanded native protocol. The M0 four-case native table below remains historical and unfair.
+
+On this later pass, `hermes status` reported Nous Portal not logged in and no access token. That is still unauthenticated. Live HIP `127.0.0.1:8000` and CTKG `127.0.0.1:8001` were unreachable.
+
+## M0 dirty-tree snapshot
+
+M0 re-audit date: 23 December 2026. This section records the local checkout at M0, not the later public `main` snapshot and not the original empty-workspace E0 notes.
 
 No application source was changed during this M0 pass. Secrets and tokens were not printed. No AWS resource was created. No paid model call was made.
 

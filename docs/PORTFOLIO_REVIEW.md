@@ -8,3 +8,15 @@
 6. Read [RESULTS.md](RESULTS.md) for mock, native-model, and Hermes denominators.
 7. Read [limitations.md](limitations.md) and [RELEASE_GATES.md](RELEASE_GATES.md) before treating any score as a product claim.
 8. Optional: inspect a native-model or Hermes command in the README. Those runs are local and opt-in.
+
+## Three local traces
+
+These are mock traces recorded on 23 December 2026. They are teaching evidence, not clinical results.
+
+| Trace | Request | Observed result |
+| --- | --- | --- |
+| Result | SYN-042 / C-17 mock demo | `completed` / `contradicted` with `northmere-acs-chest-pain` citations |
+| Abstention | SYN-042 / C-19, troponin threshold claim | `completed` / `insufficient_evidence` |
+| Review pause/resume | SYN-042-REVIEW / C-17 seeded verifier defect | pause `awaiting_review` / `human_review_required`, then reviewer approve resumes to `completed` / `contradicted` |
+
+Durable restart of that review pause requires the Compose Postgres checkpointer. Memory checkpoints used by unit tests are not restart-safe.

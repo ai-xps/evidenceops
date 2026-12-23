@@ -25,7 +25,7 @@ class Settings(BaseSettings):
     evidenceops_model_planner: bool = False
     evidenceops_model_routing: bool = False
     evidenceops_cache_ttl_seconds: int = Field(default=300, ge=1)
-    evidenceops_variant: Literal["A", "B", "C", "D"] = "C"
+    evidenceops_variant: Literal["A", "A0", "B", "C", "D"] = "C"
     evidenceops_checkpointer: Literal["memory", "postgres"] = "memory"
     evidenceops_worker_mode: Literal["offline_mock", "native_model", "hermes"] = "offline_mock"
     evidenceops_model_provider: str = ""

@@ -23,12 +23,13 @@ def build_plan(
 ) -> ExecutionPlan:
     route = classify_route(request)
     skipped: dict[str, str] = {}
-    if variant == "A":
+    if variant == "A0":
+        # Historical no-verifier ablation. Not the primary fair baseline.
         roles = ["coordinator", "evidence_researcher"]
         skipped = {
-            "terminology_analyst": "variant A baseline skips terminology",
-            "claim_assessor": "variant A assesses inside finalise",
-            "independent_verifier": "variant A skips verifier",
+            "terminology_analyst": "A0 ablation skips terminology",
+            "claim_assessor": "A0 ablation assesses inside finalise",
+            "independent_verifier": "A0 ablation skips verifier",
         }
         subtasks = [
             PlanSubtask(
@@ -40,7 +41,57 @@ def build_plan(
         ]
         return ExecutionPlan(
             route="simple" if route == "simple" else route,  # type: ignore[arg-type]
-            reason="variant A deterministic/single-specialist baseline",
+            reason="A0 no-verifier ablation; excluded from primary ranking",
+            roles=roles,  # type: ignore[arg-type]
+            subtasks=subtasks,
+            max_concurrency=1,
+            revision_limit=revision_limit,
+            variant="A0",
+            skipped_roles=skipped,
+        )
+
+    if variant == "A":
+        # Fair single-specialist baseline: one evidence worker, same assessor/verifier/review gates.
+        skipped = {
+            "terminology_analyst": "variant A uses one evidence worker and skips terminology specialist",
+        }
+        subtasks = [
+            PlanSubtask(
+                id="evidence-1",
+                role="evidence_researcher",
+                query=request.question[:500],
+                tools=["search_evidence"],
+            )
+        ]
+        roles = ["coordinator", "evidence_researcher"]
+        if route != "simple":
+            subtasks.extend(
+                [
+                    PlanSubtask(
+                        id="assess-1",
+                        role="claim_assessor",
+                        depends_on=["evidence-1"],
+                        tools=["assess_claim_support"],
+                    ),
+                    PlanSubtask(
+                        id="verify-1",
+                        role="independent_verifier",
+                        depends_on=["assess-1"],
+                        tools=[],
+                    ),
+                ]
+            )
+            roles.extend(["claim_assessor", "independent_verifier"])
+        else:
+            skipped.update(
+                {
+                    "claim_assessor": "no claim judgement requested",
+                    "independent_verifier": "no claim draft to challenge",
+                }
+            )
+        return ExecutionPlan(
+            route=route,  # type: ignore[arg-type]
+            reason="variant A fair single-agent baseline with mandatory safety gates",
             roles=roles,  # type: ignore[arg-type]
             subtasks=subtasks,
             max_concurrency=1,

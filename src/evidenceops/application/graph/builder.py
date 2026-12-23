@@ -35,7 +35,7 @@ def _fanout(state: GraphState) -> Any:
     variant = state.get("variant") or "C"
     route = state.get("route") or "simple"
     request = state.get("request") or {}
-    if variant == "A" or route == "simple":
+    if variant in {"A", "A0"} or route == "simple":
         return "evidence_researcher"
     if variant == "B":
         return "evidence_researcher"
@@ -64,7 +64,7 @@ def _after_evidence(state: GraphState) -> str:
 def _after_join(state: GraphState) -> str:
     request = state.get("request") or {}
     variant = state.get("variant") or "C"
-    if variant == "A":
+    if variant == "A0":
         return "finalise"
     if request.get("claim_id") or request.get("claim_text"):
         return "claim_assessor"
@@ -72,7 +72,7 @@ def _after_join(state: GraphState) -> str:
 
 
 def _after_assessor(state: GraphState) -> str:
-    if (state.get("variant") or "C") == "A":
+    if (state.get("variant") or "C") == "A0":
         return "finalise"
     return "independent_verifier"
 

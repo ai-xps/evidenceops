@@ -53,6 +53,6 @@ def validate_plan(plan: ExecutionPlan, *, max_concurrency: int) -> None:
                 raise PlanValidationError(f"role {subtask.role} cannot use {tool}")
     if _has_cycle(plan):
         raise PlanValidationError("cyclic plan")
-    if plan.route in {"standard", "complex"} and plan.variant != "A":
+    if plan.route in {"standard", "complex"} and plan.variant != "A0":
         if "independent_verifier" not in plan.roles:
             raise PlanValidationError("verifier budget reservation missing")

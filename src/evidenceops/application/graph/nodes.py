@@ -571,8 +571,8 @@ def finalise(state: GraphState) -> dict[str, Any]:
     request = state.get("request") or {}
     variant = state.get("variant") or "C"
     assessment = state.get("assessment")
-    if variant == "A" and (request.get("claim_id") or request.get("claim_text")) and not assessment:
-        # Variant A scores the claim inside finalise using the reference assessor.
+    if variant == "A0" and (request.get("claim_id") or request.get("claim_text")) and not assessment:
+        # A0 ablation scores the claim inside finalise. Primary A uses the assessor node.
         evidence_by_id = _evidence_map(state["task_id"])
         runtime = get_runtime()
         judged = runtime.assessor.assess(  # type: ignore[attr-defined]

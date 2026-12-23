@@ -39,3 +39,49 @@ def test_standard_plan_validates() -> None:
     plan = build_plan(request, variant="C", max_concurrency=3, revision_limit=2)
     validate_plan(plan, max_concurrency=3)
     assert plan.route == "standard"
+
+
+def test_fair_variant_a_keeps_assessor_and_verifier() -> None:
+    request = EvidenceReviewRequest(
+        case_id="SYN-042",
+        claim_id="C-17",
+        question="Review claim C-17",
+        claim_text="Chest pain is a descendant of acute coronary syndrome.",
+    )
+    plan = build_plan(request, variant="A", max_concurrency=3, revision_limit=2)
+    validate_plan(plan, max_concurrency=3)
+    assert "claim_assessor" in plan.roles
+    assert "independent_verifier" in plan.roles
+    assert "terminology_analyst" not in plan.roles
+    assert plan.skipped_roles.get("terminology_analyst")
+
+
+def test_a0_ablation_may_skip_verifier() -> None:
+    request = EvidenceReviewRequest(
+        case_id="SYN-042",
+        claim_id="C-17",
+        question="Review claim C-17",
+        claim_text="Chest pain is a descendant of acute coronary syndrome.",
+    )
+    plan = build_plan(request, variant="A0", max_concurrency=3, revision_limit=2)
+    validate_plan(plan, max_concurrency=3)
+    assert "independent_verifier" not in plan.roles
+    assert plan.skipped_roles.get("independent_verifier")
+
+
+def test_variant_a_without_verifier_is_rejected() -> None:
+    plan = ExecutionPlan(
+        route="standard",
+        reason="unfair A",
+        roles=["coordinator", "evidence_researcher", "claim_assessor"],
+        subtasks=[
+            PlanSubtask(id="evidence-1", role="evidence_researcher", tools=["search_evidence"]),
+            PlanSubtask(id="assess-1", role="claim_assessor", depends_on=["evidence-1"], tools=["assess_claim_support"]),
+        ],
+        variant="A",
+    )
+    try:
+        validate_plan(plan, max_concurrency=3)
+        raise AssertionError("primary A must reserve the verifier")
+    except PlanValidationError:
+        pass

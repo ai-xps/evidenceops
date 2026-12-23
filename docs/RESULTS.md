@@ -2,6 +2,8 @@
 
 Recorded 23 December 2026. These are not clinical results.
 
+Current code baseline after publication: `a5fd8f6`. Historical mock, native-model and Hermes runs below keep their original conditions. A later fair comparison, if recorded, supersedes the four-case native table for orchestration ranking only.
+
 ## Scoreboards
 
 | Scoreboard | Mode | What it measures |
@@ -21,18 +23,36 @@ A fake-provider test is contract evidence only.
 
 ## Tests
 
-M0 re-run on 23 December 2026 against the dirty local tree:
+Stage 0 re-run on 23 December 2026 against clean public `main` `a5fd8f6`:
 
 - `uv run pytest -q`: 57 passed, 3 skipped. The skipped tests need `EVIDENCEOPS_TEST_POSTGRES_URL`.
 - `EVIDENCEOPS_TEST_POSTGRES_URL=postgresql+psycopg://evidenceops:evidenceops@localhost:5433/evidenceops uv run pytest -q`: 60 passed
 - `uv run ruff check src tests scripts evals`: passed
 - `uv run mypy src/evidenceops`: no issues
 
+After the fairness and durability test additions:
+
+- `uv run pytest -q`: 63 passed, 4 skipped without Postgres URL
+- Postgres URL set: 67 passed
+
+The earlier M0 dirty-tree run recorded the Stage 0 counts. Skipped tests are not passes.
+
 ## Development comparison
 
 Scoreboard: `evidenceops_offline`. Split: development. Mode: mock.
 
-Historical mock comparison remains the offline baseline. Earlier recorded figures were A 29/32 and B/C/D 32/32. Those figures do not show a model-backed multi-agent advantage.
+Historical mock comparison, recorded while A skipped the verifier, was A 29/32 and B/C/D 32/32. Those figures are not a fair quality ranking.
+
+Fair mock rerun on 23 December 2026, after primary A kept verifier and review gates:
+
+| Variant | Passed | Denominator |
+| --- | --- | --- |
+| A | 32 | 32 |
+| B | 32 | 32 |
+| C | 32 | 32 |
+| D | 32 | 32 |
+
+A0 no-verifier ablation remained 29/32. Mock equality is not a native-model quality claim.
 
 ## Held-out
 
@@ -55,13 +75,28 @@ Frozen paired subset, one repeat, protocol in `evals/PROTOCOL_MODEL.md`:
 | C | 2 | 4 |
 | D | 2 | 4 |
 
-On this four-case local run, variant A scored 3/4 and B/C/D scored 2/4. That is not yet a fair quality comparison: A skips terminology, the assessor node, and the verifier, so it cannot take the review path required by `DEV-027`. B/C/D more often escalated gold-label `contradicted` claims to human review. The sample is too small to declare an optimised default.
+On this four-case local run, variant A scored 3/4 and B/C/D scored 2/4. That table is historical and unfair: A then skipped terminology, the assessor node, and the verifier, so it could not take the review path required by `DEV-027`. Do not use it as a primary ranking.
+
+Fair native rerun, 23 December 2026. Protocol: `evals/PROTOCOL_MODEL.md`. Cohort SHA-256 `65afc7bc4f9d8d277312a7aedd6a253683ecffeaa62f4c0839f0f58d36051b9e`. 32 development graph cases, 3 repeats, Ollama `gemma3:4b`. Held-out unused. Report: `evals/reports/model_orchestration_compare_fair.md`.
+
+| Variant | Passed | Denominator | P50 ms | P95 ms |
+| --- | --- | --- | --- | --- |
+| A | 21 | 96 | 5565 | 9607 |
+| B | 21 | 96 | 5688 | 7045 |
+| C | 21 | 96 | 6112 | 14760 |
+| D | 21 | 96 | 5745 | 11973 |
+
+Each variant scored 7/32 on every repeat. Paired comparison versus A: 96 ties, 0 wins, 0 losses for B, C and D.
+
+Passing cases were the same for every variant: C-18 `supported` (`DEV-019`), simple lookups (`DEV-021`, `DEV-023`, `DEV-039`), and the three review cases (`DEV-025`–`DEV-027`). Primary A reached `awaiting_review` on `DEV-027`. The remaining 25 cases per repeat escalated to `human_review_required`, including gold-label `contradicted` and `insufficient_evidence` claims.
+
+This is a null result. No multi-agent quality gain was measured. Prefer A unless a later measured gain justifies extra latency, tokens and maintenance. Token and cost totals were not aggregated in this run; cost remains `unknown`. This is not a clinical result.
 
 ## Hermes
 
 Scoreboard: `hermes_agent`. Hermes commit `0e87c0a41b6d`. Isolated worker tools: `mcp_evidenceops_search_evidence`, `mcp_evidenceops_resolve_terminology`.
 
-Global Hermes config remains Nous. Nous auth currently reports `invalid_grant` and `relogin_required`, so the dedicated worker used local custom Ollama `gpt-oss:20b`. `gemma3:4b` does not support Hermes tools. `qwen3:8b` is below the Hermes 64K context minimum.
+Global Hermes config remains Nous. On this later pass, `hermes status` reported Nous Portal not logged in and no access token. The dedicated worker previously used local custom Ollama `gpt-oss:20b`. `gemma3:4b` does not support Hermes tools. `qwen3:8b` is below the Hermes 64K context minimum.
 
 Genuine evidence:
 

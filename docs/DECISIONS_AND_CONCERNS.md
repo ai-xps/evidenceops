@@ -11,17 +11,17 @@ M0 re-audit, 23 December 2026.
 5. Expose only `search_evidence` and `resolve_terminology` through MCP.
 6. Report mock, native-model, and Hermes results on separate scoreboards.
 7. Spend £0 on AWS until local evidence is accepted.
-8. Treat the public `main` snapshot and this dirty local tree as different baselines.
+8. Treat historical M0 dirty-tree notes as provenance. Current published baseline is `a5fd8f6`.
 
 ## Concerns
 
 See [CONCERNS.md](CONCERNS.md). Ranked M0 issues:
 
-1. Native A/B/C/D comparison is not yet fair, because A skips the verifier and review path.
+1. Prefer the simpler A route unless a later measured gain appears. Fair native A/B/C/D all scored 21/96.
 2. Restart-safe review is proven only with Postgres checkpoints; memory remains the process and CI default.
 3. Nous Hermes authentication is blocked; local Ollama is a different backend and model.
 4. MLX can infer locally but is not an EvidenceOps provider.
-5. The useful implementation is uncommitted, so public CI does not yet prove it.
+5. Public CI on `a5fd8f6` proves the mock path only. It does not prove native-model quality, Hermes comparative quality, or cloud readiness.
 
 ## Assumptions
 

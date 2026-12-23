@@ -1,4 +1,4 @@
-"""Compare variants A/B/C/D and specialist ablation on the development split."""
+"""Compare variants A/B/C/D and labelled A0 ablation on the development split."""
 
 from __future__ import annotations
 
@@ -26,11 +26,13 @@ def main() -> None:
         "split": "dev",
         "mode": "mock",
         "date": datetime.now(UTC).date().isoformat(),
+        "protocol": "primary A/B/C/D share verifier and review gates; A0 is excluded from ranking",
         "variants": {},
         "ablation": {},
         "limitations": [
             "Offline mock comparison is not a model-backed optimisation claim.",
             "Variant D offline equals C plus provenance-aware cache.",
+            "A0 is a no-verifier ablation and is not a primary baseline.",
         ],
     }
     for variant in ["A", "B", "C", "D"]:
@@ -41,8 +43,7 @@ def main() -> None:
             "denominator": len(results),
             "results": results,
         }
-    # Ablation: terminology/verifier skips are recorded as variant A-like narrower routes.
-    for name, variant in [("parallel_disabled", "B"), ("narrow_route", "A")]:
+    for name, variant in [("parallel_disabled", "B"), ("A0_no_verifier_ablation", "A0")]:
         results = [run_scenario(item, variant=variant) for item in scenarios]
         passed = sum(1 for item in results if item["passed"])
         report["ablation"][name] = {"numerator": passed, "denominator": len(results)}
@@ -55,6 +56,7 @@ def main() -> None:
         "",
         f"Date: {report['date']}. Split: development. Mode: mock. Scoreboard: evidenceops_offline.",
         "",
+        "Primary A shares verifier and review gates. A0 is a labelled ablation and is excluded from ranking.",
         "These figures do not claim that a later variant is optimised without measured held-out evidence.",
         "",
         "| Variant | Passed | Denominator |",

@@ -37,5 +37,5 @@ class ExecutionPlan(BaseModel):
     subtasks: list[PlanSubtask]
     max_concurrency: int = 3
     revision_limit: int = 2
-    variant: Literal["A", "B", "C", "D"] = "C"
+    variant: Literal["A", "A0", "B", "C", "D"] = "C"
     skipped_roles: dict[str, str] = Field(default_factory=dict)

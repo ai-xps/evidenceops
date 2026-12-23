@@ -21,13 +21,13 @@ def _postgres_url() -> str | None:
     return os.getenv("EVIDENCEOPS_TEST_POSTGRES_URL")
 
 
-def _settings(url: str) -> Settings:
+def _settings(url: str, *, variant: str = "C") -> Settings:
     return Settings(
         evidenceops_database_url=url,
         evidenceops_checkpointer="postgres",
         evidenceops_integration_mode="mock",
         evidenceops_worker_mode="offline_mock",
-        evidenceops_variant="C",
+        evidenceops_variant=variant,  # type: ignore[arg-type]
     )
 
 
@@ -41,13 +41,14 @@ def _request() -> EvidenceReviewRequest:
 
 
 @pytest.mark.skipif(_postgres_url() is None, reason="Compose Postgres is not configured for this run")
-def test_postgres_review_survives_new_process() -> None:
+@pytest.mark.parametrize("variant", ["A", "C"])
+def test_postgres_review_survives_new_process(variant: str) -> None:
     url = _postgres_url()
     assert url
     init_engine(url)
     create_schema()
-    set_runtime(build_runtime(_settings(url)))
-    settings = _settings(url)
+    settings = _settings(url, variant=variant)
+    set_runtime(build_runtime(settings))
     first = TaskService(settings)
     key = f"restart-{uuid4()}"
     with session_scope() as session:
