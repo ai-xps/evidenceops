@@ -14,6 +14,8 @@ def build_checkpointer(settings: Settings) -> Any:
 
     if settings.evidenceops_checkpointer != "postgres":
         return InMemorySaver()
+    if not settings.evidenceops_database_url.startswith("postgresql"):
+        raise RuntimeError("postgres checkpointer requires a PostgreSQL database URL")
     from langgraph.checkpoint.postgres import PostgresSaver
     from psycopg import Connection
     from psycopg.rows import dict_row

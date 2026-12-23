@@ -18,7 +18,8 @@ Unauthenticated requests return 401. An authenticated caller reading another ten
 | Prompt injection in a passage | Stored as evidence; cannot invoke tools or change roles |
 | Unknown or forbidden tool | Gateway deny; executor is not called |
 | Cross-tenant read | Repository filters plus identical 404 body |
-| Duplicate review creation | Idempotency key `review:{task_id}:{reason_code}` |
+| Duplicate review creation | Idempotency key `review:{task_id}:{execution_id}:{reason_code}` |
+| Hermes native tools | Dedicated home, MCP allowlist, native toolsets disabled |
 | Privilege change by a model | No such tool exists |
 | Secret leakage | Logs redact token-like fields |
 

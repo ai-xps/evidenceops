@@ -176,7 +176,7 @@ class ReviewRequest(BaseModel):
     task_id: str
     reason: str
     evidence_ids: list[str] = Field(default_factory=list)
-    status: Literal["pending", "decided"] = "pending"
+    status: Literal["pending", "information_requested", "decided"] = "pending"
 
 
 class ReviewDecision(BaseModel):

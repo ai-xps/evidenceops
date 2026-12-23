@@ -4,12 +4,14 @@ EvidenceOps owns `evals/`. The historical reliability benchmark repository is un
 
 - Development split: 40 scenarios for tuning
 - Held-out split: 120 frozen scenarios
-- Scoreboard name: `evidenceops_offline`
+- Scoreboards: `evidenceops_offline`, `evidenceops_model`, `hermes_agent`
+- Native paired protocol: `evals/PROTOCOL_MODEL.md`
 
 ```bash
 uv run python evals/generate_scenarios.py
 uv run python evals/run_orchestration_compare.py
 uv run python evals/run_heldout.py
+EVIDENCEOPS_MODEL_PROVIDER=ollama EVIDENCEOPS_MODEL_NAME=gemma3:4b uv run python evals/run_model_benchmark.py
 ```
 
 Reports include numerator, denominator, split, mode, and date. Do not tune on held-out results and then present that set as independent evidence.

@@ -83,7 +83,16 @@ def _after_verifier(state: GraphState) -> Literal["finalise", "revise", "human_r
         return "finalise"
     if disposition == "revise" and int(state.get("revision_count") or 0) < 2:
         return "revise"
+    if state.get("information_rerun_done"):
+        # One bounded information re-run is allowed; do not open a second review loop.
+        return "finalise"
     return "human_review"
+
+
+def _after_human_review(state: GraphState) -> str:
+    if state.get("information_rerun"):
+        return "claim_assessor"
+    return "finalise"
 
 
 def build_graph(checkpointer: Any, settings: Settings | None = None):
@@ -134,6 +143,10 @@ def build_graph(checkpointer: Any, settings: Settings | None = None):
         {"finalise": "finalise", "revise": "revise", "human_review": "human_review"},
     )
     builder.add_edge("revise", "claim_assessor")
-    builder.add_edge("human_review", "finalise")
+    builder.add_conditional_edges(
+        "human_review",
+        _after_human_review,
+        {"claim_assessor": "claim_assessor", "finalise": "finalise"},
+    )
     builder.add_edge("finalise", END)
     return builder.compile(checkpointer=checkpointer)

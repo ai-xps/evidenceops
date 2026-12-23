@@ -50,3 +50,28 @@ class Budget:
             "tool_calls_used": self.tool_calls_used,
             "revisions_used": self.revisions_used,
         }
+
+    def persist_dict(self) -> dict[str, int | dict[str, int]]:
+        payload: dict[str, int | dict[str, int]] = dict(self.as_dict())
+        payload["per_role_used"] = dict(self.per_role_used)
+        payload["reserved_for_verify_and_finalise"] = self.reserved_for_verify_and_finalise
+        return payload
+
+    @classmethod
+    def from_dict(cls, data: dict | None, **defaults: int) -> Budget:
+        """Restore a paused budget so resume cannot reset the original allowance."""
+
+        payload = data or {}
+        budget = cls(
+            wall_clock_seconds=int(payload.get("wall_clock_seconds") or defaults.get("wall_clock_seconds") or 60),
+            max_tool_calls=int(payload.get("max_tool_calls") or defaults.get("max_tool_calls") or 20),
+            revision_limit=int(payload.get("revision_limit") or defaults.get("revision_limit") or 2),
+            max_concurrency=int(payload.get("max_concurrency") or defaults.get("max_concurrency") or 3),
+        )
+        budget.tool_calls_used = int(payload.get("tool_calls_used") or 0)
+        budget.revisions_used = int(payload.get("revisions_used") or 0)
+        budget.per_role_used = dict(payload.get("per_role_used") or {})
+        budget.reserved_for_verify_and_finalise = int(
+            payload.get("reserved_for_verify_and_finalise") or budget.reserved_for_verify_and_finalise
+        )
+        return budget

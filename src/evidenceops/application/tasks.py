@@ -70,6 +70,11 @@ class TaskService:
         repo.transition(task, "queued", task.id)
         repo.transition(task, "running", task.id)
         execution = repo.create_execution(task.id, variant)
+        repo.save_runtime(
+            execution,
+            worker_mode=self.settings.evidenceops_worker_mode,
+            runtime={"worker_mode": self.settings.evidenceops_worker_mode},
+        )
         self._run(
             repo,
             task,
@@ -93,7 +98,8 @@ class TaskService:
         runtime = get_runtime()
         gateway = gateway_for(repo, runtime)
         gateway.cache_enabled = execution.variant == "D"
-        budget = Budget(
+        budget = Budget.from_dict(
+            execution.budget_json,
             wall_clock_seconds=self.settings.evidenceops_wall_clock_seconds,
             max_tool_calls=self.settings.evidenceops_max_tool_calls,
             revision_limit=self.settings.evidenceops_revision_limit,
@@ -105,10 +111,58 @@ class TaskService:
                 Command(resume=decision),
                 {"configurable": {"thread_id": execution.graph_thread_id}},
             )
+            repo.save_budget(execution, budget.persist_dict())
         finally:
             reset_invocation(tokens)
         self._finalise_task(repo, task, execution, result)
         return task
+
+    def submit_owner_information(
+        self,
+        repo: Repository,
+        task: TaskRow,
+        information: str,
+    ) -> TaskRow:
+        if task.status != "awaiting_information":
+            raise ValueError("task is not awaiting owner information")
+        review = repo.latest_review_for_task(task.id)
+        if review is None:
+            raise KeyError("review not found")
+        repo.save_owner_information(review, information)
+        return self.resume_after_review(
+            repo,
+            task,
+            {"decision": "information_supplied", "information": information},
+        )
+
+    def reconcile_pending_resumes(self, repo: Repository) -> int:
+        recovered = 0
+        for review in repo.list_resume_pending():
+            task = repo.get_task(review.task_id, review.tenant_id)
+            decision_row = repo.get_decision(review.id)
+            if task is None or decision_row is None:
+                continue
+            if decision_row.decision == "request_more_information" and not review.owner_information:
+                payload = {
+                    "decision": "request_more_information",
+                    "rationale": decision_row.rationale,
+                    "reviewer_id": decision_row.reviewer_id,
+                }
+            elif review.owner_information:
+                payload = {
+                    "decision": "information_supplied",
+                    "information": review.owner_information,
+                }
+            else:
+                payload = {
+                    "decision": decision_row.decision,
+                    "rationale": decision_row.rationale,
+                    "reviewer_id": decision_row.reviewer_id,
+                }
+            self.resume_after_review(repo, task, payload)
+            repo.mark_resume_done(review)
+            recovered += 1
+        return recovered
 
     def _run(
         self,
@@ -151,6 +205,9 @@ class TaskService:
                     initial,
                     {"configurable": {"thread_id": execution_id}},
                 )
+            execution_row = repo.latest_execution(task.id)
+            if execution_row is not None:
+                repo.save_budget(execution_row, budget.persist_dict())
         except Exception:
             repo.transition(task, "failed", execution_id)
             inc("tasks_failed")
@@ -169,12 +226,21 @@ class TaskService:
         result: dict[str, Any],
     ) -> None:
         if result.get("__interrupt__"):
+            review = repo.latest_review_for_task(task.id)
+            waiting_for_information = bool(review and review.status == "information_requested")
+            nxt = "awaiting_information" if waiting_for_information else "awaiting_review"
             if task.status == "running":
-                repo.transition(task, "awaiting_review", execution.id)
-            repo.finish_execution(execution, route=str(result.get("route") or ""), outcome="human_review_required")
+                repo.transition(task, nxt, execution.id)
+            elif task.status == "awaiting_review" and nxt == "awaiting_information":
+                repo.transition(task, "awaiting_information", execution.id)
+            repo.pause_execution(
+                execution,
+                route=str(result.get("route") or ""),
+                outcome="human_review_required",
+            )
             task.response_json = self.build_response(repo, task, result).model_dump()
             inc("tasks_awaiting_review")
-            log_event("task_interrupted", task_id=task.id)
+            log_event("task_interrupted", task_id=task.id, status=task.status)
             return
         outcome = str(result.get("outcome") or "abstained")
         if outcome == "abstained":
@@ -183,7 +249,7 @@ class TaskService:
             nxt = "awaiting_review"
         else:
             nxt = "completed"
-        if task.status == "awaiting_review":
+        if task.status in {"awaiting_review", "awaiting_information"}:
             repo.transition(task, "completed" if nxt == "completed" else "abstained", execution.id)
         elif task.status == "running":
             repo.transition(task, nxt, execution.id)
@@ -228,7 +294,7 @@ class TaskService:
         }:
             parallel = [["evidence_researcher", "terminology_analyst"]]
         outcome = result.get("outcome") or (stored or {}).get("outcome") or "abstained"
-        if task.status == "awaiting_review":
+        if task.status in {"awaiting_review", "awaiting_information"}:
             outcome = "human_review_required"
         limitations = [
             "Synthetic teaching system. Not clinically validated. Not for patient care.",
@@ -256,13 +322,31 @@ class TaskService:
                     "revision_limit": self.settings.evidenceops_revision_limit,
                     "max_concurrency": self.settings.evidenceops_max_concurrency,
                 },
-                budget_used=result.get("budget") or {"tool_calls_used": 0},
+                budget_used={
+                    key: value
+                    for key, value in (result.get("budget") or {"tool_calls_used": 0}).items()
+                    if isinstance(value, int)
+                },
                 verifier_disposition=(result.get("verifier") or {}).get("disposition"),
                 revision_count=int(result.get("revision_count") or 0),
                 escalation=None,
-                model_runtime_ids=["offline_mock"],
+                model_runtime_ids=self._runtime_ids(repo, task),
                 evidence_refs=[item.evidence_id for item in citations],
                 variant=variant,
             ),
             limitations=limitations,
         )
+
+    def _runtime_ids(self, repo: Repository, task: TaskRow) -> list[str]:
+        latest = repo.latest_execution(task.id)
+        if latest is None:
+            return [self.settings.evidenceops_worker_mode]
+        calls = repo.list_model_calls(latest.id)
+        if calls:
+            ids = []
+            for call in calls:
+                label = f"{call.worker_mode}:{call.provider}:{call.model}".strip(":")
+                if label not in ids:
+                    ids.append(label)
+            return ids
+        return [latest.worker_mode or self.settings.evidenceops_worker_mode]

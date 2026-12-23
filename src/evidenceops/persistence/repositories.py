@@ -16,6 +16,7 @@ from evidenceops.persistence.models import (
     EvidenceRow,
     ExecutionRow,
     ExecutionStepRow,
+    ModelCallRow,
     PolicyDecisionRow,
     ReviewDecisionRow,
     ReviewRequestRow,
@@ -121,6 +122,8 @@ class Repository:
             task_id=task_id,
             variant=variant,
             graph_thread_id=execution_id,
+            worker_mode="offline_mock",
+            runtime_json={},
         )
         self.session.add(row)
         self.session.flush()
@@ -229,20 +232,31 @@ class Repository:
         reason: str,
         reason_code: str,
         evidence_ids: list[str],
+        execution_id: str | None = None,
+        interrupt_payload: dict[str, Any] | None = None,
     ) -> ReviewRequestRow:
-        key = f"review:{task_id}:{reason_code}"
+        key = f"review:{task_id}:{execution_id or 'none'}:{reason_code}"
         existing = self.session.scalar(
             select(ReviewRequestRow).where(ReviewRequestRow.idempotency_key == key)
         )
         if existing is not None:
             return existing
+        from datetime import timedelta
+
         row = ReviewRequestRow(
             id=new_id(),
             task_id=task_id,
             tenant_id=tenant_id,
             idempotency_key=key,
             reason=reason,
-            payload_json={"evidence_ids": evidence_ids, "reason_code": reason_code},
+            payload_json={
+                "evidence_ids": evidence_ids,
+                "reason_code": reason_code,
+                "execution_id": execution_id,
+                "interrupt": interrupt_payload or {},
+            },
+            resume_status="none",
+            expires_at=utcnow() + timedelta(days=30),
         )
         self.session.add(row)
         self.session.flush()
@@ -250,7 +264,8 @@ class Repository:
 
     def list_pending_reviews(self, tenant_id: str) -> list[ReviewRequestRow]:
         stmt = select(ReviewRequestRow).where(
-            ReviewRequestRow.tenant_id == tenant_id, ReviewRequestRow.status == "pending"
+            ReviewRequestRow.tenant_id == tenant_id,
+            ReviewRequestRow.status.in_(("pending", "information_requested")),
         )
         return list(self.session.scalars(stmt))
 
@@ -260,6 +275,18 @@ class Repository:
             return None
         return row
 
+    def latest_review_for_task(self, task_id: str) -> ReviewRequestRow | None:
+        stmt = select(ReviewRequestRow).where(ReviewRequestRow.task_id == task_id)
+        return self.session.scalars(stmt).first()
+
+    def get_decision(self, review_id: str) -> ReviewDecisionRow | None:
+        stmt = select(ReviewDecisionRow).where(ReviewDecisionRow.review_id == review_id)
+        return self.session.scalars(stmt).first()
+
+    def list_resume_pending(self) -> list[ReviewRequestRow]:
+        stmt = select(ReviewRequestRow).where(ReviewRequestRow.resume_status == "pending")
+        return list(self.session.scalars(stmt))
+
     def decide_review(
         self,
         review: ReviewRequestRow,
@@ -268,17 +295,76 @@ class Repository:
         decision: str,
         rationale: str,
     ) -> ReviewDecisionRow:
-        review.status = "decided"
+        existing = self.get_decision(review.id)
+        if existing is not None:
+            return existing
+        review.status = "information_requested" if decision == "request_more_information" else "decided"
+        review.resume_status = "pending"
+        if decision == "request_more_information":
+            review.requested_information = rationale
         row = ReviewDecisionRow(
             id=new_id(),
             review_id=review.id,
             reviewer_id=reviewer_id,
             decision=decision,
             rationale=rationale,
+            tenant_id=review.tenant_id,
+            policy_version="policy-v1",
         )
         self.session.add(row)
+        self.audit(
+            event_type="review_decision",
+            correlation_id=review.id,
+            payload={
+                "review_id": review.id,
+                "reviewer_id": reviewer_id,
+                "decision": decision,
+                "policy_version": "policy-v1",
+            },
+            task_id=review.task_id,
+        )
         self.session.flush()
         return row
+
+    def mark_resume_done(self, review: ReviewRequestRow) -> None:
+        review.resume_status = "done"
+
+    def save_owner_information(self, review: ReviewRequestRow, information: str) -> None:
+        review.owner_information = information
+        review.resume_status = "pending"
+
+    def save_budget(self, execution: ExecutionRow, budget: dict[str, Any]) -> None:
+        execution.budget_json = budget
+
+    def save_runtime(self, execution: ExecutionRow, *, worker_mode: str, runtime: dict[str, Any]) -> None:
+        execution.worker_mode = worker_mode
+        execution.runtime_json = runtime
+
+    def save_model_call(self, payload: dict[str, Any]) -> None:
+        self.session.add(
+            ModelCallRow(
+                id=new_id(),
+                execution_id=str(payload.get("execution_id") or ""),
+                role=str(payload.get("role") or ""),
+                worker_mode=str(payload.get("worker_mode") or ""),
+                provider=str(payload.get("provider") or ""),
+                model=str(payload.get("model") or ""),
+                prompt_version=str(payload.get("prompt_version") or ""),
+                prompt_hash=str(payload.get("prompt_hash") or ""),
+                request_id=str(payload.get("request_id") or ""),
+                finish_reason=str(payload.get("finish_reason") or ""),
+                input_tokens=payload.get("input_tokens"),
+                output_tokens=payload.get("output_tokens"),
+                latency_ms=float(payload.get("latency_ms") or 0.0),
+                retries=int(payload.get("retries") or 0),
+                status=str(payload.get("status") or "ok"),
+                payload_json=payload,
+            )
+        )
+
+    def list_model_calls(self, execution_id: str) -> list[ModelCallRow]:
+        stmt = select(ModelCallRow).where(ModelCallRow.execution_id == execution_id)
+        return list(self.session.scalars(stmt))
 
     def list_audit(self, task_id: str) -> list[AuditEventRow]:
         stmt = select(AuditEventRow).where(AuditEventRow.task_id == task_id)
@@ -311,6 +397,10 @@ class Repository:
     def list_policy(self, execution_id: str) -> list[PolicyDecisionRow]:
         stmt = select(PolicyDecisionRow).where(PolicyDecisionRow.execution_id == execution_id)
         return list(self.session.scalars(stmt))
+
+    def pause_execution(self, execution: ExecutionRow, *, route: str, outcome: str) -> None:
+        execution.route = route
+        execution.outcome = outcome
 
     def finish_execution(self, execution: ExecutionRow, *, route: str, outcome: str) -> None:
         execution.route = route

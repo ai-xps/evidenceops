@@ -2,10 +2,12 @@
 
 - Synthetic teaching cases only. Not clinically validated.
 - Default runs use mock HIP and CTKG adapters.
-- The claim assessor is `reference_synthetic`, not the claim-support lab.
-- A same-process verifier is a critique pass, not independent clinical validation.
-- Model-backed Hermes is blocked.
+- Mock mode uses `reference_synthetic`, not the claim-support lab.
+- A same-process or same-model verifier is a critique pass, not independent clinical validation.
+- Native-model evidence is local Ollama `gemma3:4b`, one SYN-042 demo plus a four-case paired subset.
+- Hermes evidence is local isolated `gpt-oss:20b`. Nous auth still requires relogin.
+- `gemma3:4b` cannot drive Hermes tools. `qwen3:8b` is below the Hermes 64K context minimum.
 - AWS CLI was absent during implementation. Terraform is prepare-only.
 - HIP has no retrieve-only HTTP route. Live mode maps `/ask` citations and ignores the answer.
 - CTKG `/normalise` returns no candidates.
-- Offline A/B/C/D numbers are mock measurements, not model-quality claims.
+- Offline A/B/C/D numbers are mock measurements. Native paired numbers are a small local sample.

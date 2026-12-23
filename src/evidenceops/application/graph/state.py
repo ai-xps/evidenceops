@@ -32,3 +32,8 @@ class GraphState(TypedDict, total=False):
     subtask_id: str
     force_verifier_defect: bool
     inject: bool
+    reviewer_disposition: dict[str, Any]
+    requested_information: str
+    owner_information: str
+    information_rerun: bool
+    information_rerun_done: bool

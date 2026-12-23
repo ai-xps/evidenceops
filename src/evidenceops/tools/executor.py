@@ -5,7 +5,6 @@ from __future__ import annotations
 from typing import Any
 
 from evidenceops.domain.contracts import ClaimAssessment, EvidenceItem, TerminologyResolution
-from evidenceops.integrations.claims import ReferenceClaimAssessor
 from evidenceops.persistence.repositories import Repository
 
 
@@ -17,7 +16,7 @@ class ToolExecutor:
         *,
         hip: Any,
         ctkg: Any,
-        assessor: ReferenceClaimAssessor,
+        assessor: Any,
         repository: Repository | None = None,
     ) -> None:
         self.hip = hip
@@ -48,6 +47,8 @@ class ToolExecutor:
             terminology = None
             if arguments.get("terminology"):
                 terminology = TerminologyResolution.model_validate(arguments["terminology"])
+            if hasattr(self.assessor, "execution_id"):
+                self.assessor.execution_id = str(context.get("execution_id") or "")
             assessment = self.assessor.assess(
                 claim_id=arguments["claim_id"],
                 claim_text=arguments["claim_text"],
@@ -68,6 +69,8 @@ class ToolExecutor:
                 reason=arguments["reason"],
                 reason_code=arguments.get("reason_code") or "human_review",
                 evidence_ids=arguments.get("evidence_ids") or [],
+                execution_id=context.get("execution_id"),
+                interrupt_payload=context.get("interrupt_payload"),
             )
             return {"review_id": review.id}
         raise ValueError(f"no executor for {tool_id}")

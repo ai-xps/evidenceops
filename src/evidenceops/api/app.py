@@ -23,6 +23,12 @@ def create_app(*, database_url: str | None = None) -> FastAPI:
     init_engine(database_url or settings.evidenceops_database_url)
     create_schema()
     set_runtime(build_runtime(settings))
+    from evidenceops.api.deps import get_task_service
+    from evidenceops.persistence.repositories import Repository
+    from evidenceops.persistence.session import session_scope
+
+    with session_scope() as session:
+        get_task_service().reconcile_pending_resumes(Repository(session))
 
     app = FastAPI(
         title="AI-XPS EvidenceOps",

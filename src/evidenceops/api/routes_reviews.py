@@ -32,6 +32,8 @@ def list_reviews(
                 "task_id": row.task_id,
                 "reason": row.reason,
                 "status": row.status,
+                "requested_information": row.requested_information,
+                "interrupt": (row.payload_json or {}).get("interrupt") or {},
             }
             for row in rows
         ]

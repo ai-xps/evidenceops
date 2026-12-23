@@ -1,6 +1,7 @@
 """Task submission and inspection routes."""
 
 from fastapi import APIRouter, Depends, HTTPException, status
+from pydantic import BaseModel, ConfigDict, Field
 
 from evidenceops.api.auth import Principal
 from evidenceops.api.deps import get_principal, get_repo, get_task_service, idempotency_header
@@ -10,6 +11,12 @@ from evidenceops.persistence.repositories import Repository
 
 router = APIRouter(prefix="/api/v1")
 TASK_NOT_FOUND = {"detail": "task not found"}
+
+
+class OwnerInformationBody(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    information: str = Field(min_length=1, max_length=4000)
 
 
 def _visible_task(repo: Repository, task_id: str, principal: Principal):
@@ -86,7 +93,43 @@ def get_trace(
             {"event_type": event.event_type, "payload": event.payload_json}
             for event in repo.list_audit(task.id)
         ],
+        "model_calls": [
+            {
+                "role": call.role,
+                "worker_mode": call.worker_mode,
+                "provider": call.provider,
+                "model": call.model,
+                "prompt_version": call.prompt_version,
+                "latency_ms": call.latency_ms,
+                "input_tokens": call.input_tokens,
+                "output_tokens": call.output_tokens,
+                "status": call.status,
+            }
+            for call in repo.list_model_calls(execution.id)
+        ],
+        "budget": execution.budget_json,
+        "graph_thread_id": execution.graph_thread_id,
     }
+
+
+@router.post("/tasks/{task_id}/information")
+def submit_information(
+    task_id: str,
+    body: OwnerInformationBody,
+    principal: Principal = Depends(get_principal),
+    repo: Repository = Depends(get_repo),
+    tasks: TaskService = Depends(get_task_service),
+) -> dict:
+    if principal.is_reviewer:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="owner role required")
+    task = _visible_task(repo, task_id, principal)
+    try:
+        tasks.submit_owner_information(repo, task, body.information)
+    except ValueError as exc:
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=str(exc)) from exc
+    except KeyError:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="task not found") from None
+    return {"task_id": task.id, "status": task.status, "result": task.response_json}
 
 
 @router.get("/tasks/{task_id}/report")

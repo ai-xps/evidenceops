@@ -9,6 +9,7 @@ TaskStatus = Literal[
     "queued",
     "running",
     "awaiting_review",
+    "awaiting_information",
     "completed",
     "abstained",
     "failed",
@@ -19,9 +20,19 @@ TRANSITIONS: dict[str, frozenset[str]] = {
     "submitted": frozenset({"queued", "cancelled"}),
     "queued": frozenset({"running", "cancelled"}),
     "running": frozenset(
-        {"completed", "abstained", "awaiting_review", "failed", "cancelled"}
+        {
+            "completed",
+            "abstained",
+            "awaiting_review",
+            "awaiting_information",
+            "failed",
+            "cancelled",
+        }
     ),
-    "awaiting_review": frozenset({"completed", "abstained", "cancelled"}),
+    "awaiting_review": frozenset(
+        {"completed", "abstained", "awaiting_information", "cancelled"}
+    ),
+    "awaiting_information": frozenset({"completed", "abstained", "cancelled"}),
     "completed": frozenset(),
     "abstained": frozenset(),
     "failed": frozenset(),

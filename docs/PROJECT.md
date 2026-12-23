@@ -16,7 +16,7 @@ EvidenceOps keeps retrieval, terminology, claim assessment, verification, and hu
 4. Challenge drafts with an independent verifier, revise at most twice, then interrupt for human review when needed.
 5. Persist tasks, traces, policy decisions, and review records with tenant isolation.
 6. Compare orchestration variants A/B/C/D on a development split, then report a frozen held-out split separately.
-7. Publish limitations honestly: mock-by-default, Hermes blocked, AWS prepare-only, not clinically validated.
+7. Publish limitations honestly: mock-by-default, separate model and Hermes scoreboards, AWS prepare-only, not clinically validated.
 
 ## Success criteria
 

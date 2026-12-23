@@ -9,6 +9,7 @@ __pycache__/
 .coverage
 htmlcov/
 .env
+.hermes-evidenceops/
 .python-version.bak
 dist/
 build/

@@ -11,6 +11,7 @@ os.environ["EVIDENCEOPS_DATABASE_URL"] = "sqlite+pysqlite:///:memory:"
 os.environ["EVIDENCEOPS_INTEGRATION_MODE"] = "mock"
 os.environ["EVIDENCEOPS_CHECKPOINTER"] = "memory"
 os.environ["EVIDENCEOPS_VARIANT"] = "C"
+os.environ["EVIDENCEOPS_WORKER_MODE"] = "offline_mock"
 
 from evidenceops.api.app import create_app  # noqa: E402
 from evidenceops.api.deps import reset_task_service  # noqa: E402

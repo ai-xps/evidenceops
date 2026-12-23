@@ -27,8 +27,19 @@ class Settings(BaseSettings):
     evidenceops_cache_ttl_seconds: int = Field(default=300, ge=1)
     evidenceops_variant: Literal["A", "B", "C", "D"] = "C"
     evidenceops_checkpointer: Literal["memory", "postgres"] = "memory"
+    evidenceops_worker_mode: Literal["offline_mock", "native_model", "hermes"] = "offline_mock"
+    evidenceops_model_provider: str = ""
+    evidenceops_model_name: str = ""
+    evidenceops_model_base_url: str = ""
+    evidenceops_model_api_key: str = ""
+    evidenceops_model_timeout_seconds: int = Field(default=30, ge=1, le=120)
+    evidenceops_max_model_calls: int = Field(default=12, ge=1, le=40)
     evidenceops_wall_clock_seconds: int = Field(default=60, ge=1)
     evidenceops_max_tool_calls: int = Field(default=20, ge=1)
+    hermes_root: str = ""
+    hermes_python: str = ""
+    hermes_timeout_seconds: int = Field(default=60, ge=5, le=180)
+    hermes_max_iterations: int = Field(default=6, ge=1, le=12)
     hip_base_url: str = "http://127.0.0.1:8000"
     ctkg_base_url: str = "http://127.0.0.1:8001"
     hip_api_key: str = ""

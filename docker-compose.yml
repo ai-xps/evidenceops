@@ -22,7 +22,7 @@ services:
       EVIDENCEOPS_AUTH_MODE: local
       EVIDENCEOPS_INTEGRATION_MODE: mock
       EVIDENCEOPS_DATABASE_URL: postgresql+psycopg://evidenceops:evidenceops@postgres:5432/evidenceops
-      EVIDENCEOPS_CHECKPOINTER: memory
+      EVIDENCEOPS_CHECKPOINTER: postgres
       EVIDENCEOPS_VARIANT: C
     depends_on:
       postgres:

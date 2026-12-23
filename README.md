@@ -12,7 +12,7 @@ Public repository: `https://github.com/ai-xps/evidenceops`
 
 EvidenceOps shows whether a claim about a fictional Northmere case is supported by cited teaching evidence, with policy, traces, and human review.
 
-Status on 23 December 2026: mock-by-default local slice implemented. Live HIP/CTKG adapters exist and stay unused unless explicitly enabled. Model-backed Hermes remains blocked. AWS work is prepare-only.
+Status on 23 December 2026: mock-by-default local slice remains the default. Genuine local Ollama native-model and isolated Hermes runs are recorded separately. Live HIP/CTKG adapters stay unused unless explicitly enabled. AWS work is prepare-only. This is not production-ready and not clinically validated.
 
 ## Capabilities and non-goals
 
@@ -22,8 +22,8 @@ Capabilities:
 - One LangGraph controller and five bounded roles
 - Deny-by-default tool gateway
 - Mock and live HTTP adapters for HIP citations and CTKG normalisation
-- Human review interrupt and resume
-- Development and held-out evaluation with separate denominators
+- Durable human review interrupt, request-more-information, and restart-safe resume
+- Development and held-out evaluation with separate mock, native-model, and Hermes scoreboards
 
 Non-goals:
 
@@ -200,7 +200,8 @@ curl -s http://127.0.0.1:8080/api/v1/tasks \
 | HIP | Citation retrieval via `POST /ask`; generated answer ignored | mock |
 | CTKG | Terminology via `POST /normalise`; no invented candidates | mock |
 | Claim-support lab | Not imported; reference synthetic assessor used | local |
-| Hermes | Role-worker adapter; blocked until a genuine run | blocked |
+| Native model | Provider-neutral structured role workers | opt-in `native_model` |
+| Hermes | Isolated role-worker with allowlisted MCP tools | opt-in `hermes` |
 | Reliability benchmark | Unchanged; EvidenceOps owns `evals/` | n/a |
 
 ## Configuration
@@ -229,7 +230,18 @@ uv run python evals/run_orchestration_compare.py
 uv run python evals/run_heldout.py
 ```
 
-Recorded mock results: [docs/RESULTS.md](docs/RESULTS.md). Development and held-out denominators stay separate.
+Optional genuine local runs, not part of default CI:
+
+```bash
+EVIDENCEOPS_WORKER_MODE=native_model EVIDENCEOPS_MODEL_PROVIDER=ollama EVIDENCEOPS_MODEL_NAME=gemma3:4b \
+  uv run python scripts/run_native_model_demo.py
+EVIDENCEOPS_MODEL_PROVIDER=ollama EVIDENCEOPS_MODEL_NAME=gemma3:4b \
+  uv run python evals/run_model_benchmark.py
+EVIDENCEOPS_HERMES_LOCAL=1 HERMES_MODEL=gpt-oss:20b \
+  uv run python scripts/run_hermes_demo.py
+```
+
+Recorded results: [docs/RESULTS.md](docs/RESULTS.md). Mock, native-model, and Hermes denominators stay separate.
 
 ## Security
 
@@ -256,4 +268,6 @@ Read [docs/limitations.md](docs/limitations.md) and [docs/faq.md](docs/faq.md) b
 - [docs/CONCERNS.md](docs/CONCERNS.md) — concerns register
 - [docs/verification.md](docs/verification.md) — command evidence
 - [docs/SCORECARD.md](docs/SCORECARD.md) — implementation scorecard
+- [docs/DECISIONS_AND_CONCERNS.md](docs/DECISIONS_AND_CONCERNS.md) — decisions and residual risks
+- [docs/RELEASE_GATES.md](docs/RELEASE_GATES.md) — local release gates
 - [docs/adr/0001-langgraph-vs-hip-state-machine.md](docs/adr/0001-langgraph-vs-hip-state-machine.md) — ADR 0001
