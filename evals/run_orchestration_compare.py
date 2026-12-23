@@ -3,17 +3,22 @@
 from __future__ import annotations
 
 import json
+import sys
 from datetime import UTC, datetime
 from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 from evals.generate_scenarios import generate
 from evals.harness import load_scenarios, run_scenario
 
-ROOT = Path(__file__).resolve().parent
+EVALS = Path(__file__).resolve().parent
 
 
 def main() -> None:
-    if not list((ROOT / "scenarios" / "dev").glob("*.yaml")):
+    if not list((EVALS / "scenarios" / "dev").glob("*.yaml")):
         generate()
     scenarios = [item for item in load_scenarios("dev") if item["family"] != "policy_schema"]
     report: dict = {
@@ -41,10 +46,10 @@ def main() -> None:
         results = [run_scenario(item, variant=variant) for item in scenarios]
         passed = sum(1 for item in results if item["passed"])
         report["ablation"][name] = {"numerator": passed, "denominator": len(results)}
-    out = ROOT / "reports" / "orchestration_compare.json"
+    out = EVALS / "reports" / "orchestration_compare.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(report, indent=2), encoding="utf-8")
-    md = ROOT / "reports" / "orchestration_compare.md"
+    md = EVALS / "reports" / "orchestration_compare.md"
     lines = [
         "# Orchestration comparison",
         "",

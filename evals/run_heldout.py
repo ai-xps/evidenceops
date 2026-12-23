@@ -3,17 +3,22 @@
 from __future__ import annotations
 
 import json
+import sys
 from datetime import UTC, datetime
 from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 from evals.generate_scenarios import generate
 from evals.harness import load_scenarios, run_scenario
 
-ROOT = Path(__file__).resolve().parent
+EVALS = Path(__file__).resolve().parent
 
 
 def main() -> None:
-    if not list((ROOT / "scenarios" / "heldout").glob("*.yaml")):
+    if not list((EVALS / "scenarios" / "heldout").glob("*.yaml")):
         generate()
     scenarios = load_scenarios("heldout")
     results = [run_scenario(item, variant="C") for item in scenarios]
@@ -31,9 +36,9 @@ def main() -> None:
             "This is not a clinical validation study.",
         ],
     }
-    out = ROOT / "reports" / "heldout.json"
+    out = EVALS / "reports" / "heldout.json"
     out.write_text(json.dumps(report, indent=2), encoding="utf-8")
-    md = ROOT / "reports" / "heldout.md"
+    md = EVALS / "reports" / "heldout.md"
     md.write_text(
         "\n".join(
             [

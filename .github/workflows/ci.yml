@@ -38,7 +38,7 @@ jobs:
       - run: uv run alembic upgrade head
       - run: uv run pytest -q
       - run: uv run python scripts/check_readme.py
-      - run: uv run python -m evals.generate_scenarios
+      - run: uv run python evals/generate_scenarios.py
       - run: uv run python evals/run_heldout.py
 
   terraform:
