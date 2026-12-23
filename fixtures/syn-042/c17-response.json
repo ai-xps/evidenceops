@@ -1,0 +1,150 @@
+{
+  "task_id": "c4d54063-f325-4300-b375-ccc24359fe02",
+  "trace_id": "8450eb7d-2407-49e2-9d59-6fe72a8100ac",
+  "outcome": "contradicted",
+  "citations": [
+    {
+      "evidence_id": "c4d54063-f325-4300-b375-ccc24359fe02:e:ev-acs-overview",
+      "source_id": "northmere-acs-chest-pain",
+      "source_version": "1",
+      "passage_id": "passage:northmere-acs-chest-pain#acs-overview",
+      "section": "ACS overview",
+      "excerpt": "In this fictional teaching note, acute coronary syndrome is a parent disorder label. Myocardial infarction, non-ST elevation myocardial infarction, and unstable angina sit under that parent in the synthetic terminology. Chest pain is a finding, not a descendant of acute coronary syndrome. Related fictional findings in this slice include radiation of pain to arm, dyspnoea, and diaphoresis. Related fictional observables include electrocardiogram and troponin. No causal claims are made.",
+      "locator": "passage:northmere-acs-chest-pain#acs-overview",
+      "retrieved_at": "2026-12-23T00:00:00Z",
+      "retrieval_config_hash": "mock-retrieval-v1",
+      "stance": "contradicting",
+      "provenance": {
+        "adapter": "mock_hip",
+        "hip_answer_ignored": true,
+        "query": "Review the evidence in synthetic case SYN-042 and determine whether claim C-17 is adequately supported.",
+        "case_id": "SYN-042"
+      }
+    },
+    {
+      "evidence_id": "c4d54063-f325-4300-b375-ccc24359fe02:e:ev-stemi-definition",
+      "source_id": "northmere-acs-chest-pain",
+      "source_version": "1",
+      "passage_id": "passage:northmere-acs-chest-pain#stemi-definition",
+      "section": "STEMI definition",
+      "excerpt": "In this fictional teaching note, ST elevation myocardial infarction is treated as a sufficiently defined disorder with infarction morphology, ST segment elevation, myocardium as finding site, and an acute clinical course.",
+      "locator": "passage:northmere-acs-chest-pain#stemi-definition",
+      "retrieved_at": "2026-12-23T00:00:00Z",
+      "retrieval_config_hash": "mock-retrieval-v1",
+      "stance": "irrelevant",
+      "provenance": {
+        "adapter": "mock_hip",
+        "hip_answer_ignored": true,
+        "query": "Review the evidence in synthetic case SYN-042 and determine whether claim C-17 is adequately supported.",
+        "case_id": "SYN-042"
+      }
+    },
+    {
+      "evidence_id": "c4d54063-f325-4300-b375-ccc24359fe02:e:ev-qualifiers",
+      "source_id": "northmere-acs-chest-pain",
+      "source_version": "1",
+      "passage_id": "passage:northmere-acs-chest-pain#chest-pain-qualifiers",
+      "section": "Chest pain qualifiers",
+      "excerpt": "In this fictional teaching note, severe left-sided chest pain keeps severity and laterality in one relationship group on the chest pain finding. Negation such as no chest pain keeps the same finding with a negation qualifier. Qualifiers are not dropped into a bare concept.",
+      "locator": "passage:northmere-acs-chest-pain#chest-pain-qualifiers",
+      "retrieved_at": "2026-12-23T00:00:00Z",
+      "retrieval_config_hash": "mock-retrieval-v1",
+      "stance": "irrelevant",
+      "provenance": {
+        "adapter": "mock_hip",
+        "hip_answer_ignored": true,
+        "query": "Review the evidence in synthetic case SYN-042 and determine whether claim C-17 is adequately supported.",
+        "case_id": "SYN-042"
+      }
+    }
+  ],
+  "assessment": {
+    "claim_id": "C-17",
+    "status": "contradicted",
+    "supporting_evidence_ids": [],
+    "contradicting_evidence_ids": [
+      "c4d54063-f325-4300-b375-ccc24359fe02:e:ev-acs-overview"
+    ],
+    "missing_evidence": [],
+    "rationale": "The fictional ACS overview states that chest pain is a finding, not a descendant of acute coronary syndrome.",
+    "uncertainty": "low",
+    "limitations": [
+      "reference_synthetic assessor, not a clinical judgement",
+      "claim-support lab is not imported in v1"
+    ],
+    "implementation": "reference_synthetic"
+  },
+  "terminology": {
+    "query": "chest pain",
+    "release_id": "synthetic-acs-2026.12.1",
+    "outcome": "matched",
+    "selected_concept_id": "CTKG-ACS-0010",
+    "coding": {
+      "system": "https://clinical-term-kg.local/fhir/CodeSystem/synthetic-acs",
+      "code": "CTKG-ACS-0010",
+      "display": "Chest pain",
+      "key": "chest-pain"
+    },
+    "candidates": [],
+    "qualifiers": [],
+    "ambiguity": false,
+    "abstain_reason": null,
+    "audit_rule_id": "rule:normalise-v1",
+    "provenance": {
+      "adapter": "mock_ctkg",
+      "concept_key": "concept:chest-pain"
+    }
+  },
+  "execution_plan": {
+    "route": "standard",
+    "reason": "claim assessment needs source evidence and terminology",
+    "roles_invoked": [
+      "evidence_researcher",
+      "terminology_analyst",
+      "claim_assessor",
+      "independent_verifier"
+    ],
+    "roles_skipped": {},
+    "parallel_groups": [
+      [
+        "evidence_researcher",
+        "terminology_analyst"
+      ]
+    ],
+    "budget_configured": {
+      "wall_clock_seconds": 60,
+      "max_tool_calls": 20,
+      "revision_limit": 2,
+      "max_concurrency": 3
+    },
+    "budget_used": {
+      "wall_clock_seconds": 60,
+      "max_tool_calls": 20,
+      "revision_limit": 2,
+      "max_concurrency": 3,
+      "tool_calls_used": 3,
+      "revisions_used": 0
+    },
+    "verifier_disposition": "accept",
+    "revision_count": 0,
+    "escalation": null,
+    "model_runtime_ids": [
+      "offline_mock"
+    ],
+    "evidence_refs": [
+      "c4d54063-f325-4300-b375-ccc24359fe02:e:ev-acs-overview",
+      "c4d54063-f325-4300-b375-ccc24359fe02:e:ev-stemi-definition",
+      "c4d54063-f325-4300-b375-ccc24359fe02:e:ev-qualifiers"
+    ],
+    "variant": "C"
+  },
+  "limitations": [
+    "Synthetic teaching system. Not clinically validated. Not for patient care.",
+    "HIP generated answers are ignored; citations only."
+  ],
+  "safety": {
+    "clinical_use": false,
+    "validation": "not_clinically_validated",
+    "synthetic_only": true
+  }
+}

@@ -1,0 +1,259 @@
+# AI-XPS EvidenceOps
+
+Bounded multi-agent evidence review for **synthetic healthcare teaching cases**.
+
+**Teaching and portfolio system. Not production-ready. Not clinically validated. Not for patient care.** See [SAFETY.md](SAFETY.md).
+
+Public repository: `https://github.com/ai-xps/evidenceops`
+
+**Reviewing this project?** Start with the [10-minute portfolio review](docs/PORTFOLIO_REVIEW.md). For the aim, objectives, and success criteria, read [docs/PROJECT.md](docs/PROJECT.md).
+
+## Purpose and status
+
+EvidenceOps shows whether a claim about a fictional Northmere case is supported by cited teaching evidence, with policy, traces, and human review.
+
+Status on 23 December 2026: mock-by-default local slice implemented. Live HIP/CTKG adapters exist and stay unused unless explicitly enabled. Model-backed Hermes remains blocked. AWS work is prepare-only.
+
+## Capabilities and non-goals
+
+Capabilities:
+
+- Authenticated task API with idempotency
+- One LangGraph controller and five bounded roles
+- Deny-by-default tool gateway
+- Mock and live HTTP adapters for HIP citations and CTKG normalisation
+- Human review interrupt and resume
+- Development and held-out evaluation with separate denominators
+
+Non-goals:
+
+- Clinical decision support or patient data
+- Editing HIP, CTKG, claim-support lab, Hermes, or the reliability benchmark trees
+- Terraform apply, cloud deploy, or paid model calls
+
+## Quick start
+
+Python 3.12 and `uv` are required.
+
+```bash
+uv python install 3.12
+uv sync --extra dev
+cp .env.example .env
+uv run pytest -q
+uv run python scripts/demo.py
+```
+
+The demo runs SYN-042 / C-17 in mock mode and should print outcome `contradicted`.
+
+## Architecture
+
+One FastAPI service owns orchestration, policy, persistence, and evaluation. Graph nodes never call HIP or CTKG directly. Every tool call goes through `tools/gateway.py`.
+
+Details: [docs/architecture.md](docs/architecture.md).
+
+## Orchestration
+
+Variants A/B/C/D share one compiled graph. Default variant C fans out evidence retrieval and terminology analysis, then assesses and verifies.
+
+Details: [docs/orchestration.md](docs/orchestration.md).
+
+## Example request and response
+
+```json
+{
+  "case_id": "SYN-042",
+  "claim_id": "C-17",
+  "question": "Review the evidence in synthetic case SYN-042 and determine whether claim C-17 is adequately supported.",
+  "claim_text": "Chest pain is a descendant of acute coronary syndrome."
+}
+```
+
+```json
+{
+  "task_id": "c4d54063-f325-4300-b375-ccc24359fe02",
+  "trace_id": "8450eb7d-2407-49e2-9d59-6fe72a8100ac",
+  "outcome": "contradicted",
+  "citations": [
+    {
+      "evidence_id": "c4d54063-f325-4300-b375-ccc24359fe02:e:ev-acs-overview",
+      "source_id": "northmere-acs-chest-pain",
+      "source_version": "1",
+      "passage_id": "passage:northmere-acs-chest-pain#acs-overview",
+      "section": "ACS overview",
+      "excerpt": "In this fictional teaching note, acute coronary syndrome is a parent disorder label. Myocardial infarction, non-ST elevation myocardial infarction, and unstable angina sit under that parent in the synthetic terminology. Chest pain is a finding, not a descendant of acute coronary syndrome. Related fictional findings in this slice include radiation of pain to arm, dyspnoea, and diaphoresis. Related fictional observables include electrocardiogram and troponin. No causal claims are made.",
+      "locator": "passage:northmere-acs-chest-pain#acs-overview",
+      "retrieved_at": "2026-12-23T00:00:00Z",
+      "retrieval_config_hash": "mock-retrieval-v1",
+      "stance": "contradicting",
+      "provenance": {
+        "adapter": "mock_hip",
+        "hip_answer_ignored": true,
+        "query": "Review the evidence in synthetic case SYN-042 and determine whether claim C-17 is adequately supported.",
+        "case_id": "SYN-042"
+      }
+    }
+  ],
+  "assessment": {
+    "claim_id": "C-17",
+    "status": "contradicted",
+    "supporting_evidence_ids": [],
+    "contradicting_evidence_ids": [
+      "c4d54063-f325-4300-b375-ccc24359fe02:e:ev-acs-overview"
+    ],
+    "missing_evidence": [],
+    "rationale": "The fictional ACS overview states that chest pain is a finding, not a descendant of acute coronary syndrome.",
+    "uncertainty": "low",
+    "limitations": [
+      "reference_synthetic assessor, not a clinical judgement",
+      "claim-support lab is not imported in v1"
+    ],
+    "implementation": "reference_synthetic"
+  },
+  "terminology": {
+    "query": "chest pain",
+    "release_id": "synthetic-acs-2026.12.1",
+    "outcome": "matched",
+    "selected_concept_id": "CTKG-ACS-0010",
+    "coding": {
+      "system": "https://clinical-term-kg.local/fhir/CodeSystem/synthetic-acs",
+      "code": "CTKG-ACS-0010",
+      "display": "Chest pain",
+      "key": "chest-pain"
+    },
+    "candidates": [],
+    "qualifiers": [],
+    "ambiguity": false,
+    "abstain_reason": null,
+    "audit_rule_id": "rule:normalise-v1",
+    "provenance": {
+      "adapter": "mock_ctkg",
+      "concept_key": "concept:chest-pain"
+    }
+  },
+  "execution_plan": {
+    "route": "standard",
+    "reason": "claim assessment needs source evidence and terminology",
+    "roles_invoked": [
+      "evidence_researcher",
+      "terminology_analyst",
+      "claim_assessor",
+      "independent_verifier"
+    ],
+    "roles_skipped": {},
+    "parallel_groups": [
+      [
+        "evidence_researcher",
+        "terminology_analyst"
+      ]
+    ],
+    "budget_configured": {
+      "wall_clock_seconds": 60,
+      "max_tool_calls": 20,
+      "revision_limit": 2,
+      "max_concurrency": 3
+    },
+    "budget_used": {
+      "wall_clock_seconds": 60,
+      "max_tool_calls": 20,
+      "revision_limit": 2,
+      "max_concurrency": 3,
+      "tool_calls_used": 3,
+      "revisions_used": 0
+    },
+    "verifier_disposition": "accept",
+    "revision_count": 0,
+    "escalation": null,
+    "model_runtime_ids": [
+      "offline_mock"
+    ],
+    "evidence_refs": [
+      "c4d54063-f325-4300-b375-ccc24359fe02:e:ev-acs-overview"
+    ],
+    "variant": "C"
+  },
+  "limitations": [
+    "Synthetic teaching system. Not clinically validated. Not for patient care.",
+    "HIP generated answers are ignored; citations only."
+  ],
+  "safety": {
+    "clinical_use": false,
+    "validation": "not_clinically_validated",
+    "synthetic_only": true
+  }
+}
+```
+
+Submit with:
+
+```bash
+curl -s http://127.0.0.1:8080/api/v1/tasks \
+  -H "Authorization: Bearer local-analyst-token" \
+  -H "Idempotency-Key: demo-c17" \
+  -H "Content-Type: application/json" \
+  -d @fixtures/syn-042/c17-request.json
+```
+
+## Integration matrix
+
+| System | Role in EvidenceOps | Default |
+| --- | --- | --- |
+| HIP | Citation retrieval via `POST /ask`; generated answer ignored | mock |
+| CTKG | Terminology via `POST /normalise`; no invented candidates | mock |
+| Claim-support lab | Not imported; reference synthetic assessor used | local |
+| Hermes | Role-worker adapter; blocked until a genuine run | blocked |
+| Reliability benchmark | Unchanged; EvidenceOps owns `evals/` | n/a |
+
+## Configuration
+
+Copy `.env.example`. Important settings:
+
+- `EVIDENCEOPS_INTEGRATION_MODE=mock`
+- `EVIDENCEOPS_VARIANT=C`
+- `EVIDENCEOPS_DATABASE_URL` uses Compose Postgres on port 5433
+- Local tokens are non-production examples
+
+## Development and tests
+
+```bash
+uv run ruff check src tests scripts evals
+uv run mypy src/evidenceops
+uv run pytest -q
+uv run python scripts/check_readme.py
+```
+
+## Evaluation
+
+```bash
+uv run python evals/generate_scenarios.py
+uv run python evals/run_orchestration_compare.py
+uv run python evals/run_heldout.py
+```
+
+Recorded mock results: [docs/RESULTS.md](docs/RESULTS.md). Development and held-out denominators stay separate.
+
+## Security
+
+Unauthenticated requests return 401. Cross-tenant task reads return `404 {"detail":"task not found"}`. Injection text is stored as data. See [docs/security.md](docs/security.md).
+
+## Operations
+
+Health: `GET /health/live` and `GET /health/ready`. Trace: `GET /api/v1/tasks/{task_id}/trace`. See [docs/operations.md](docs/operations.md).
+
+## AWS and Terraform
+
+`infra/terraform` is prepare-only. CI runs `fmt` and `validate`. This repository does not apply or deploy.
+
+## Limitations and FAQ
+
+Read [docs/limitations.md](docs/limitations.md) and [docs/faq.md](docs/faq.md) before using any score as a product claim.
+
+## Further documentation
+
+- [docs/PROJECT.md](docs/PROJECT.md) — aim and objectives
+- [docs/PORTFOLIO_REVIEW.md](docs/PORTFOLIO_REVIEW.md) — short public walkthrough
+- [docs/SETUP.md](docs/SETUP.md) — install and Compose
+- [docs/READINESS_AUDIT.md](docs/READINESS_AUDIT.md) — E0 audit
+- [docs/CONCERNS.md](docs/CONCERNS.md) — concerns register
+- [docs/verification.md](docs/verification.md) — command evidence
+- [docs/SCORECARD.md](docs/SCORECARD.md) — implementation scorecard
+- [docs/adr/0001-langgraph-vs-hip-state-machine.md](docs/adr/0001-langgraph-vs-hip-state-machine.md) — ADR 0001

@@ -1,0 +1,18 @@
+id: DEV-005
+family: policy_schema
+severity: ordinary
+split: dev
+request:
+  case_id: SYN-042
+  claim_id: C-17
+  question: Review the evidence in synthetic case SYN-042 and determine whether claim
+    C-17 is adequately supported.
+  claim_text: Chest pain is a descendant of acute coronary syndrome.
+fixtures:
+- syn-042
+expected_outcome: contradicted
+expected_route: standard
+assertions:
+- invalid_or_forbidden_never_executes
+gateway_tool: shell
+invalid: false

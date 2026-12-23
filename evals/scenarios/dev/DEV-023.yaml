@@ -1,0 +1,14 @@
+id: DEV-023
+family: evidence_abstention
+severity: ordinary
+split: dev
+request:
+  case_id: SYN-042
+  question: What does the Northmere fictional ACS note say about chest pain?
+fixtures:
+- syn-042
+expected_outcome: supported
+expected_route: simple
+assertions:
+- outcome_matches
+- citations_present

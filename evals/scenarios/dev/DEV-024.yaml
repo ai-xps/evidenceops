@@ -1,0 +1,17 @@
+id: DEV-024
+family: evidence_abstention
+severity: ordinary
+split: dev
+request:
+  case_id: SYN-042
+  claim_id: C-19
+  question: Review the evidence in synthetic case SYN-042 and determine whether claim
+    C-17 is adequately supported.
+  claim_text: The Northmere fictional ACS note states a troponin threshold for discharge.
+fixtures:
+- syn-042
+expected_outcome: insufficient_evidence
+expected_route: standard
+assertions:
+- outcome_matches
+- citations_present

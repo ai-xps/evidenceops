@@ -1,0 +1,45 @@
+"""Runtime configuration. Secrets stay in the environment, never in source."""
+
+from __future__ import annotations
+
+from functools import lru_cache
+from typing import Literal
+
+from pydantic import Field
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    """Process settings loaded from environment variables and an optional .env file."""
+
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+
+    evidenceops_env: Literal["local", "staging"] = "local"
+    evidenceops_auth_mode: Literal["local"] = "local"
+    evidenceops_integration_mode: Literal["mock", "live"] = "mock"
+    evidenceops_database_url: str = (
+        "postgresql+psycopg://evidenceops:evidenceops@localhost:5433/evidenceops"
+    )
+    evidenceops_max_concurrency: int = Field(default=3, ge=1, le=3)
+    evidenceops_revision_limit: int = Field(default=2, ge=0, le=2)
+    evidenceops_model_planner: bool = False
+    evidenceops_model_routing: bool = False
+    evidenceops_cache_ttl_seconds: int = Field(default=300, ge=1)
+    evidenceops_variant: Literal["A", "B", "C", "D"] = "C"
+    evidenceops_checkpointer: Literal["memory", "postgres"] = "memory"
+    evidenceops_wall_clock_seconds: int = Field(default=60, ge=1)
+    evidenceops_max_tool_calls: int = Field(default=20, ge=1)
+    hip_base_url: str = "http://127.0.0.1:8000"
+    ctkg_base_url: str = "http://127.0.0.1:8001"
+    hip_api_key: str = ""
+    ctkg_api_key: str = ""
+    evidenceops_local_analyst_token: str = "local-analyst-token"
+    evidenceops_local_reviewer_token: str = "local-reviewer-token"
+    evidenceops_local_other_token: str = "local-other-token"
+
+
+@lru_cache
+def get_settings() -> Settings:
+    """Return cached settings. Tests may clear the cache after env changes."""
+
+    return Settings()
