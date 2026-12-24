@@ -1,6 +1,6 @@
 # Implementation status
 
-Current reconciliation: 24 December 2026. Public `main` is `4c40d7947264e253b8aa2da8085005b64d6ca302`. GitHub CI [run 51566206978](https://github.com/ai-xps/evidenceops/actions/runs/51566206978) and docs [run 51566207024](https://github.com/ai-xps/evidenceops/actions/runs/51566207024) succeeded on that commit.
+Current reconciliation: 24 December 2026. The fail-closed adapter increment is `4c40d7947264e253b8aa2da8085005b64d6ca302`. GitHub CI [run 51566206978](https://github.com/ai-xps/evidenceops/actions/runs/51566206978) and docs [run 51566207024](https://github.com/ai-xps/evidenceops/actions/runs/51566207024) succeeded on that commit. Documentation reconciliation after that increment is published on `main`.
 
 The 23 December notes below remain historical. They described `a5fd8f6` and are no longer the current published baseline.
 

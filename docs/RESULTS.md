@@ -2,7 +2,7 @@
 
 Recorded 23 December 2026, with a 24 December 2026 adapter-contract addendum. These are not clinical results.
 
-Current published code baseline: `4c40d79`. Historical mock, native-model and Hermes runs below keep their original conditions. A later fair comparison, if recorded, supersedes the four-case native table for orchestration ranking only.
+Current published code baseline: fail-closed adapter increment `4c40d79`, with later documentation reconciliation on `main`. Historical mock, native-model and Hermes runs below keep their original conditions. A later fair comparison, if recorded, supersedes the four-case native table for orchestration ranking only.
 
 ## 24 December 2026 addendum
 

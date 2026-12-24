@@ -27,7 +27,7 @@ These stay separate. EvidenceOps talks to HIP and CTKG over HTTP. It does not im
 
 EvidenceOps shows whether a claim about a fictional Northmere case is supported by cited teaching evidence, with policy, traces, and human review.
 
-Status on 24 December 2026: public `main` is `4c40d79`. GitHub CI [run 51566206978](https://github.com/ai-xps/evidenceops/actions/runs/51566206978) and docs [run 51566207024](https://github.com/ai-xps/evidenceops/actions/runs/51566207024) succeeded on that commit. Mock-by-default remains the default. Genuine local Ollama native-model and isolated Hermes runs are recorded separately. Live HIP/CTKG adapters stay unused unless explicitly enabled. Live `/ask` and `/normalise` payloads are schema-checked and fail closed. Claim reviews retrieve with `claim_text`, because live HIP `/ask` abstains on the meta-review question. AWS work is prepare-only. This is not production-ready and not clinically validated.
+Status on 24 December 2026: the fail-closed adapter increment is `4c40d79`. GitHub CI [run 51566206978](https://github.com/ai-xps/evidenceops/actions/runs/51566206978) succeeded on that commit. Later documentation reconciliation is on `main`. Mock-by-default remains the default. Genuine local Ollama native-model and isolated Hermes runs are recorded separately. Live HIP/CTKG adapters stay unused unless explicitly enabled. Live `/ask` and `/normalise` payloads are schema-checked and fail closed. Claim reviews retrieve with `claim_text`, because live HIP `/ask` abstains on the meta-review question. AWS work is prepare-only. This is not production-ready and not clinically validated.
 
 ## Capabilities and non-goals
 
