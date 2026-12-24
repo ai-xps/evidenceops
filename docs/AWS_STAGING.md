@@ -2,17 +2,20 @@
 
 Teaching and portfolio use only. Not clinically validated. Not for patient care.
 
-This page is the `eu-west-2` prepare track. Local Compose, HIP, CTKG, and opt-in Snowstorm remain the runnable system. AWS work here is a staging sketch plus `terraform validate`. Current spend is `$0`. No apply.
+This page is the `eu-west-2` prepare track. Local Compose, HIP, CTKG, and opt-in Snowstorm remain the runnable system. AWS work here is a gated Terraform topology plus `terraform validate`. Current spend is `$0`. No apply. See [ADR 0008](adr/0008-aws-staging-shape.md) and [CAPABILITY_GATES.md](CAPABILITY_GATES.md).
 
 ## Intended topology
 
 | Piece | Intended later shape | Created now |
 | --- | --- | --- |
 | Region | `eu-west-2` | documented only |
-| API | EvidenceOps service | no |
-| Database | Postgres | no |
+| Network | VPC, private subnets, VPC endpoints, no NAT | gated, count 0 |
+| API | ECS Fargate behind an ALB | gated, count 0 |
+| Database | private RDS Postgres | gated, count 0 |
+| Images | ECR with scan on push | gated, count 0 |
+| Secrets | Secrets Manager and KMS | gated, count 0 |
 | Logs | CloudWatch log group | gated, count 0 |
-| IAM | least-privilege task role | gated, count 0 |
+| IAM | least-privilege task and execution roles | gated, count 0 |
 | Terminology | synthetic CTKG default | local only |
 | SNOMED CT | not hosted | local Snowstorm only |
 

@@ -22,6 +22,8 @@ class Settings(BaseSettings):
         "postgresql+psycopg://evidenceops:evidenceops@localhost:5433/evidenceops"
     )
     evidenceops_max_concurrency: int = Field(default=3, ge=1, le=3)
+    evidenceops_max_request_bytes: int = Field(default=65536, ge=1024, le=1_048_576)
+    evidenceops_rate_limit_per_minute: int = Field(default=120, ge=10, le=600)
     evidenceops_revision_limit: int = Field(default=2, ge=0, le=2)
     evidenceops_model_planner: bool = False
     evidenceops_model_routing: bool = False

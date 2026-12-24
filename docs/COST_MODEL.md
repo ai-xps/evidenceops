@@ -26,15 +26,20 @@ AWS remains prepare-only in `eu-west-2`. Terraform must not be applied without e
 
 Public AWS Free Tier advertising of up to $200 credits does not make Bedrock or all services free. This account's eligibility was not inspected because the AWS CLI is absent.
 
-Illustrative planning ranges only, USD pre-tax, not calculator output:
+Planning figures below use public list-price notes collected on 24 December 2026. They are not an AWS Pricing Calculator export and not a quote. A month is treated as 730 hours. VAT and data transfer are excluded.
 
-| Mode | Planning range | Caveat |
+| Resource | Public list-price note | 730-hour sketch |
 | --- | --- | --- |
-| Local Docker + local models | $0 AWS/API | hardware excluded |
-| Bedrock smoke | only after a $1–$5 cap and approval | usage-priced |
-| Always-on ECS + ALB + managed database | often tens to low hundreds USD/month | networking and logs extra |
+| ALB | about `$0.0265`/hour plus LCU | about `$19` plus LCU |
+| Fargate 0.5 vCPU / 1 GB | `$0.04656`/vCPU-hour and `$0.00511`/GB-hour | about `$21` |
+| RDS `db.t4g.micro` Single-AZ | `$0.018`/hour | about `$13` plus storage |
+| NAT Gateway | `$0.05`/hour plus `$0.05`/GB | about `$36.50` before traffic |
+| Interface VPC endpoint | `$0.011`/hour per AZ | about `$8` per endpoint per AZ |
+| S3 gateway endpoint | no hourly charge | `$0` |
 
-No exact monthly cost is claimed. An `eu-west-2` Pricing Calculator estimate is required before any approved staging.
+Decision: reject a NAT Gateway for this idle teaching staging shape. Four interface endpoints in two AZs would be about `$64`/month before traffic. One AZ would roughly halve that endpoint charge. Either figure must be approved before apply.
+
+Always-on sketch without NAT, before storage, logs, LCU, and transfer: roughly `$55` to `$120` per month depending on endpoint AZ count. This is a planning range, not a spend approval. An `eu-west-2` Pricing Calculator estimate is still required before any approved staging.
 
 ## Approval boundary
 

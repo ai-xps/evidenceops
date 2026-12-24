@@ -1,0 +1,40 @@
+name: release-plan
+
+on:
+  workflow_dispatch:
+    inputs:
+      enable_paid_resources:
+        description: Keep false. True still does not apply and still requires a later spend approval.
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    environment: aws-staging-plan
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3
+      - name: Refuse apply
+        run: |
+          echo "This workflow never runs terraform apply."
+          echo "Ordinary CI remains validate-only."
+      - run: terraform -chdir=infra/terraform fmt -check
+      - run: terraform -chdir=infra/terraform init -backend=false
+      - run: terraform -chdir=infra/terraform validate
+      - name: Plan only when an OIDC role is configured
+        env:
+          AWS_ROLE_ARN: ${{ secrets.AWS_ROLE_ARN }}
+          AWS_REGION: eu-west-2
+        run: |
+          if [ -z "${AWS_ROLE_ARN}" ]; then
+            echo "Blocked: AWS_ROLE_ARN is unset. No plan against a live account."
+            exit 0
+          fi
+          echo "OIDC role is present. A live plan still requires a later approved job."
+          echo "This repository does not apply and does not spend."
+          exit 0

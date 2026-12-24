@@ -293,7 +293,7 @@ Health: `GET /health/live` and `GET /health/ready`. Metrics: `GET /metrics`. Tra
 
 ## AWS and Terraform
 
-`infra/terraform` is prepare-only for `eu-west-2`. CI runs `fmt` and `validate`. This repository does not apply or deploy. See [docs/AWS_STAGING.md](docs/AWS_STAGING.md).
+`infra/terraform` is prepare-only for `eu-west-2`. CI runs `fmt` and `validate`. The release workflow never applies. This repository does not deploy. AWS/cloud stays 7.5/10 and production operations stays 6.5/10 until the Notion exit gates are evidenced. See [docs/AWS_STAGING.md](docs/AWS_STAGING.md) and [docs/CAPABILITY_GATES.md](docs/CAPABILITY_GATES.md).
 
 ## Limitations and FAQ
 
@@ -306,6 +306,8 @@ Read [docs/limitations.md](docs/limitations.md) and [docs/faq.md](docs/faq.md) b
 - [docs/SETUP.md](docs/SETUP.md) — install and Compose
 - [docs/SNOMED_UK.md](docs/SNOMED_UK.md) — featured opt-in licensed UK SNOMED CT path
 - [docs/AWS_STAGING.md](docs/AWS_STAGING.md) — `eu-west-2` prepare-only staging sketch
+- [docs/CAPABILITY_GATES.md](docs/CAPABILITY_GATES.md) — AWS 7.5 and operations 6.5 remain until evidence exists
+- [docs/RUNBOOK.md](docs/RUNBOOK.md) — local start, restore, and rollback
 - [docs/READINESS_AUDIT.md](docs/READINESS_AUDIT.md) — E0 audit
 - [docs/PORTFOLIO_READINESS_AUDIT.md](docs/PORTFOLIO_READINESS_AUDIT.md) — 24 December 2026 portfolio matrix
 - [docs/CONCERNS.md](docs/CONCERNS.md) — concerns register

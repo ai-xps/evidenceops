@@ -27,3 +27,9 @@ variable "terminology_mode" {
   description = "AWS staging, if later approved, still defaults to synthetic CTKG."
   default     = "ctkg"
 }
+
+variable "container_image" {
+  type        = string
+  description = "ECR image URI used only after an approved apply. Placeholder keeps validate working."
+  default     = "public.ecr.aws/docker/library/python:3.12-slim"
+}

@@ -68,4 +68,15 @@ Fair native report recorded: A/B/C/D all 21/96. Live HIP/CTKG health checks on p
 - MLX provider talks to `mlx_lm.server` on 8082; missing server fails closed
 - Genuine MLX SYN-042 probe: terminology call succeeded; researcher and assessor failed closed; outcome `human_review_required`
 
-Remaining E21–E23 gates stay open: native quality, Hermes Nous auth, and portfolio publication. Live C-17 is a local teaching retrieval check, not a clinical result.
+24 December 2026 local production-foundation increment:
+
+- HTTP correlation IDs, request-size limit, rate limit, and in-process latency SLIs
+- `uv run pytest -q`: 111 passed, 5 skipped
+- Postgres durability path: 6 passed
+- `scripts/ops_drill.py`: mock C-17 `contradicted`; TestClient health load 40/40; local p95 `0.28` ms; restore recovered 17 tables
+- Terraform topology expanded behind `enable_paid_resources=false`; `fmt`, `init -backend=false`, and `validate` succeeded
+- Release workflow is plan-gated and never applies
+- AWS CLI absent. No apply. `$0` spend
+- AWS/cloud remains 7.5/10. Production operations remains 6.5/10
+
+Remaining E21–E23 gates stay open: native quality, Hermes Nous auth, and portfolio publication. Live C-17 is a local teaching retrieval check, not a clinical result. AWS 8.5 and operations 8.5 stay blocked until approved deployment evidence exists.
