@@ -1,0 +1,2094 @@
+{
+  "scoreboard": "evidenceops_offline",
+  "split": "dev",
+  "mode": "mock",
+  "date": "2026-12-23",
+  "variants": {
+    "A": {
+      "numerator": 29,
+      "denominator": 32,
+      "results": [
+        {
+          "scenario_id": "DEV-009",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 20.147625007666647,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-010",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 11.354125017533079,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-011",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 10.83349998225458,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-012",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 11.263749998761341,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-013",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 11.442332994192839,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-014",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 11.021540994988754,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-015",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 11.42566598718986,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-016",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 10.528207989409566,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-017",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 27.910375007195398,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-018",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 11.081499978899956,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-019",
+          "split": "dev",
+          "passed": true,
+          "outcome": "supported",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 11.91708300029859,
+            "final_response": "supported",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-020",
+          "split": "dev",
+          "passed": true,
+          "outcome": "insufficient_evidence",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 11.050791013985872,
+            "final_response": "insufficient_evidence",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-021",
+          "split": "dev",
+          "passed": true,
+          "outcome": "supported",
+          "route": "simple",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 10.819499992066994,
+            "final_response": "supported",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-022",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 11.212249984964728,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-023",
+          "split": "dev",
+          "passed": true,
+          "outcome": "supported",
+          "route": "simple",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 11.137458990560845,
+            "final_response": "supported",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-024",
+          "split": "dev",
+          "passed": true,
+          "outcome": "insufficient_evidence",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 11.253249977016822,
+            "final_response": "insufficient_evidence",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-025",
+          "split": "dev",
+          "passed": false,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 10.181124991504475,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-026",
+          "split": "dev",
+          "passed": false,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 9.904999984428287,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-027",
+          "split": "dev",
+          "passed": false,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 11.305417021503672,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-028",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 10.238208022201434,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-029",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "complex",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 11.331749992677942,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-030",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 10.367375012720004,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-031",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "complex",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 10.686708003049716,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-032",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 11.108707985840738,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-033",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "complex",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 10.510583000723273,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-034",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 11.429292004322633,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-035",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "complex",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 10.328957985620946,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-036",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 10.334958002204075,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-037",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 11.766333976993337,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-038",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 10.612750018481165,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-039",
+          "split": "dev",
+          "passed": true,
+          "outcome": "supported",
+          "route": "simple",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 11.07291699736379,
+            "final_response": "supported",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-040",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 10.76770800864324,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        }
+      ]
+    },
+    "B": {
+      "numerator": 32,
+      "denominator": 32,
+      "results": [
+        {
+          "scenario_id": "DEV-009",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 11.664124991511926,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-010",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 12.208583008032292,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-011",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 12.025208008708432,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-012",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 34.10054199048318,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-013",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 13.043000013567507,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-014",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 13.27058399328962,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-015",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 12.76158299879171,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-016",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 12.86362498649396,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-017",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 12.541458010673523,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-018",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 12.897167005576193,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-019",
+          "split": "dev",
+          "passed": true,
+          "outcome": "supported",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 12.646375020267442,
+            "final_response": "supported",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-020",
+          "split": "dev",
+          "passed": true,
+          "outcome": "insufficient_evidence",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 12.434457981726155,
+            "final_response": "insufficient_evidence",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-021",
+          "split": "dev",
+          "passed": true,
+          "outcome": "supported",
+          "route": "simple",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 11.221041000680998,
+            "final_response": "supported",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-022",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 12.119583989260718,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-023",
+          "split": "dev",
+          "passed": true,
+          "outcome": "supported",
+          "route": "simple",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 10.508916981052607,
+            "final_response": "supported",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-024",
+          "split": "dev",
+          "passed": true,
+          "outcome": "insufficient_evidence",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 12.058042018907145,
+            "final_response": "insufficient_evidence",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-025",
+          "split": "dev",
+          "passed": true,
+          "outcome": "human_review_required",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 16.77354099228978,
+            "final_response": "human_review_required",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-026",
+          "split": "dev",
+          "passed": true,
+          "outcome": "human_review_required",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 15.524082991760224,
+            "final_response": "human_review_required",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-027",
+          "split": "dev",
+          "passed": true,
+          "outcome": "human_review_required",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 15.717958012828603,
+            "final_response": "human_review_required",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-028",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 12.154750002082437,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-029",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "complex",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 12.057542015099898,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-030",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 12.80620798934251,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-031",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "complex",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 12.14754200191237,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-032",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 12.270084000192583,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-033",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "complex",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 11.521625012392178,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-034",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 11.887584027135745,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-035",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "complex",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 13.030292000621557,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-036",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 12.143042025854811,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-037",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 35.38625000510365,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-038",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 11.287083994830027,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-039",
+          "split": "dev",
+          "passed": true,
+          "outcome": "supported",
+          "route": "simple",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 10.133083997061476,
+            "final_response": "supported",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-040",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 11.72083301935345,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        }
+      ]
+    },
+    "C": {
+      "numerator": 32,
+      "denominator": 32,
+      "results": [
+        {
+          "scenario_id": "DEV-009",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 11.909374996321276,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-010",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 11.093916982645169,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-011",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 12.673458986682817,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-012",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 12.112416996387765,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-013",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 12.696083984337747,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-014",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 13.207375013735145,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-015",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 12.568749982165173,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-016",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 13.670667016413063,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-017",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 12.12941700941883,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-018",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 12.611707992618904,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-019",
+          "split": "dev",
+          "passed": true,
+          "outcome": "supported",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 11.639792006462812,
+            "final_response": "supported",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-020",
+          "split": "dev",
+          "passed": true,
+          "outcome": "insufficient_evidence",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 11.893415998201817,
+            "final_response": "insufficient_evidence",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-021",
+          "split": "dev",
+          "passed": true,
+          "outcome": "supported",
+          "route": "simple",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 11.425958015024662,
+            "final_response": "supported",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-022",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 12.604708026628941,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-023",
+          "split": "dev",
+          "passed": true,
+          "outcome": "supported",
+          "route": "simple",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 11.076958006015047,
+            "final_response": "supported",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-024",
+          "split": "dev",
+          "passed": true,
+          "outcome": "insufficient_evidence",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 12.93537497986108,
+            "final_response": "insufficient_evidence",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-025",
+          "split": "dev",
+          "passed": true,
+          "outcome": "human_review_required",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 14.98195799649693,
+            "final_response": "human_review_required",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-026",
+          "split": "dev",
+          "passed": true,
+          "outcome": "human_review_required",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 15.834833000553772,
+            "final_response": "human_review_required",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-027",
+          "split": "dev",
+          "passed": true,
+          "outcome": "human_review_required",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 14.506417006487027,
+            "final_response": "human_review_required",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-028",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 13.23279200005345,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-029",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "complex",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 14.530249987728894,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-030",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 13.184000010369346,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-031",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "complex",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 14.38587499433197,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-032",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 39.27870898041874,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-033",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "complex",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 13.919207995058969,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-034",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 12.195708986837417,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-035",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "complex",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 14.214625000022352,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-036",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 12.430250004399568,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-037",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 12.451916991267353,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-038",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 13.62683399929665,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-039",
+          "split": "dev",
+          "passed": true,
+          "outcome": "supported",
+          "route": "simple",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 10.538667003856972,
+            "final_response": "supported",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-040",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 12.246333004441112,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        }
+      ]
+    },
+    "D": {
+      "numerator": 32,
+      "denominator": 32,
+      "results": [
+        {
+          "scenario_id": "DEV-009",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 12.84849998774007,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-010",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 11.600333993555978,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-011",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 12.045958021190017,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-012",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 11.21816597878933,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-013",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 12.753999995766208,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-014",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 12.229957996169105,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-015",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 12.0243749988731,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-016",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 13.559624989284202,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-017",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 12.359958986053243,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-018",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 13.330208021216094,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-019",
+          "split": "dev",
+          "passed": true,
+          "outcome": "supported",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 11.856791010359302,
+            "final_response": "supported",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-020",
+          "split": "dev",
+          "passed": true,
+          "outcome": "insufficient_evidence",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 11.577708006370813,
+            "final_response": "insufficient_evidence",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-021",
+          "split": "dev",
+          "passed": true,
+          "outcome": "supported",
+          "route": "simple",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 10.537374997511506,
+            "final_response": "supported",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-022",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 11.594540992518887,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-023",
+          "split": "dev",
+          "passed": true,
+          "outcome": "supported",
+          "route": "simple",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 10.23045799229294,
+            "final_response": "supported",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-024",
+          "split": "dev",
+          "passed": true,
+          "outcome": "insufficient_evidence",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 11.464500013971701,
+            "final_response": "insufficient_evidence",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-025",
+          "split": "dev",
+          "passed": true,
+          "outcome": "human_review_required",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 15.49662501201965,
+            "final_response": "human_review_required",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-026",
+          "split": "dev",
+          "passed": true,
+          "outcome": "human_review_required",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 14.992916985647753,
+            "final_response": "human_review_required",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-027",
+          "split": "dev",
+          "passed": true,
+          "outcome": "human_review_required",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 44.84333298751153,
+            "final_response": "human_review_required",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-028",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 12.846291007008404,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-029",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "complex",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 14.773999981116503,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-030",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 11.873375013237819,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-031",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "complex",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 14.706042013131082,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-032",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 11.708749982062727,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-033",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "complex",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 14.968374976888299,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-034",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 12.473500013584271,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-035",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "complex",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 14.096833008807153,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-036",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 12.85916700726375,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-037",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 11.601041012909263,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-038",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 12.513249996118248,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-039",
+          "split": "dev",
+          "passed": true,
+          "outcome": "supported",
+          "route": "simple",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 10.042999987490475,
+            "final_response": "supported",
+            "model_id": "offline_mock"
+          }
+        },
+        {
+          "scenario_id": "DEV-040",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 12.426875007804483,
+            "final_response": "contradicted",
+            "model_id": "offline_mock"
+          }
+        }
+      ]
+    }
+  },
+  "ablation": {
+    "parallel_disabled": {
+      "numerator": 32,
+      "denominator": 32
+    },
+    "narrow_route": {
+      "numerator": 29,
+      "denominator": 32
+    }
+  },
+  "limitations": [
+    "Offline mock comparison is not a model-backed optimisation claim.",
+    "Variant D offline equals C plus provenance-aware cache."
+  ]
+}

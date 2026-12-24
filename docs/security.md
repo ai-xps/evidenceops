@@ -22,5 +22,6 @@ Unauthenticated requests return 401. An authenticated caller reading another ten
 | Hermes native tools | Dedicated home, MCP allowlist, native toolsets disabled |
 | Privilege change by a model | No such tool exists |
 | Secret leakage | Logs redact token-like fields |
+| Malformed HIP/CTKG payload | Live adapters fail closed; missing citation provenance is not rewritten as `unknown` |
 
 Local tokens are teaching credentials only.

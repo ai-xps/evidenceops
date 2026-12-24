@@ -1,0 +1,95 @@
+name: nightly
+
+on:
+  schedule:
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  offline-regression:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: evidenceops
+          POSTGRES_PASSWORD: evidenceops
+          POSTGRES_DB: evidenceops
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd "pg_isready -U evidenceops -d evidenceops"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      EVIDENCEOPS_INTEGRATION_MODE: mock
+      EVIDENCEOPS_DATABASE_URL: postgresql+psycopg://evidenceops:evidenceops@localhost:5433/evidenceops
+      EVIDENCEOPS_TEST_POSTGRES_URL: postgresql+psycopg://evidenceops:evidenceops@localhost:5433/evidenceops
+      EVIDENCEOPS_CHECKPOINTER: memory
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: astral-sh/setup-uv@38f3f104447c67c051c4a08e39b64a148898af3a # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - run: uv python install 3.12
+      - run: uv sync --extra dev
+      - run: bash scripts/secret_scan.sh
+      - run: uv run ruff check src tests scripts evals
+      - run: uv run mypy src/evidenceops
+      - run: uv run alembic upgrade head
+      - run: uv run pytest -q
+      - run: uv run python scripts/check_readme.py
+      - run: uv run python evals/generate_scenarios.py
+      - run: uv run python evals/run_heldout.py
+      - name: Write nightly summary
+        run: |
+          mkdir -p evals/reports
+          uv run python - <<'PY'
+          import json
+          from datetime import UTC, datetime
+          from pathlib import Path
+          heldout = json.loads(Path("evals/reports/heldout.json").read_text(encoding="utf-8"))
+          summary = {
+              "workflow": "nightly",
+              "utc": datetime.now(UTC).isoformat(),
+              "scoreboard": heldout.get("scoreboard"),
+              "split": heldout.get("split"),
+              "mode": heldout.get("mode"),
+              "numerator": heldout.get("numerator"),
+              "denominator": heldout.get("denominator"),
+              "limitations": [
+                  "Nightly validation is mock/offline only.",
+                  "No native-model, Hermes, paid API, or cloud deploy is executed.",
+              ],
+          }
+          Path("evals/reports/nightly_summary.json").write_text(
+              json.dumps(summary, indent=2), encoding="utf-8"
+          )
+          Path("evals/reports/nightly_summary.md").write_text(
+              "\n".join(
+                  [
+                      "# Nightly offline regression",
+                      "",
+                      f"UTC: {summary['utc']}",
+                      f"Held-out mock: {summary['numerator']}/{summary['denominator']}",
+                      "",
+                      "Native-model and Hermes scoreboards are not part of this job.",
+                      "",
+                  ]
+              ),
+              encoding="utf-8",
+          )
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: nightly-offline-reports
+          path: |
+            evals/reports/heldout.md
+            evals/reports/nightly_summary.json
+            evals/reports/nightly_summary.md
+          if-no-files-found: error

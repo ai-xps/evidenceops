@@ -8,6 +8,7 @@
 6. Read [RESULTS.md](RESULTS.md) for mock, native-model, and Hermes denominators.
 7. Read [limitations.md](limitations.md) and [RELEASE_GATES.md](RELEASE_GATES.md) before treating any score as a product claim.
 8. Optional: inspect a native-model or Hermes command in the README. Those runs are local and opt-in.
+9. Optional live check: start HIP on port 8000 and CTKG on port 8001, then run `uv run pytest -q tests/integration/test_live_c17_review.py`. That path retrieves with the C-17 claim text. The published review question still abstains on live HIP.
 
 ## Three local traces
 

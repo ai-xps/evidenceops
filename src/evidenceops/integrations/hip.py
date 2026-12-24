@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import UTC, datetime
 from typing import Any
 
 import httpx
@@ -10,6 +11,7 @@ from evidenceops.config import Settings
 from evidenceops.domain.contracts import EvidenceItem
 from evidenceops.integrations.base import AdapterError, AdapterHealth
 from evidenceops.integrations.mocks.fixtures import DEFAULT_EVIDENCE, INJECTION_PASSAGE
+from evidenceops.integrations.payloads import optional_str, require_nonempty_str, require_object
 
 
 class MockHipAdapter:
@@ -56,6 +58,54 @@ class MockHipAdapter:
         return items
 
 
+def map_hip_ask_response(body: Any, *, case_id: str, top_k: int) -> list[EvidenceItem]:
+    """Map a HIP /ask payload to cited passages. Invented identifiers are forbidden."""
+
+    payload = require_object(body, "HIP")
+    outcome = payload.get("outcome")
+    if outcome not in {"answered", "abstained"}:
+        raise AdapterError("malformed", "HIP outcome must be answered or abstained")
+    if outcome == "abstained":
+        return []
+    citations = payload.get("citations")
+    if citations is None:
+        citations = []
+    if not isinstance(citations, list):
+        raise AdapterError("malformed", "HIP citations must be a list")
+    retrieval = payload.get("retrieval") or {}
+    if not isinstance(retrieval, dict):
+        raise AdapterError("malformed", "HIP retrieval must be an object")
+    retrieved_at = datetime.now(UTC).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+    items: list[EvidenceItem] = []
+    for citation in citations[:top_k]:
+        citation_obj = require_object(citation, "HIP citation")
+        passage_id = require_nonempty_str(citation_obj, "passage_id", "HIP citation")
+        items.append(
+            EvidenceItem(
+                evidence_id=f"hip-{passage_id}",
+                source_id=require_nonempty_str(citation_obj, "document_id", "HIP citation"),
+                source_version=require_nonempty_str(citation_obj, "version", "HIP citation"),
+                passage_id=passage_id,
+                section=optional_str(citation_obj, "section", "HIP citation"),
+                excerpt=require_nonempty_str(citation_obj, "quote", "HIP citation"),
+                locator=passage_id,
+                retrieved_at=retrieved_at,
+                retrieval_config_hash="hip-ask-v1",
+                stance="irrelevant",
+                provenance={
+                    "adapter": "http_hip",
+                    "hip_answer_ignored": True,
+                    "fused_ids": retrieval.get("fused_ids") or [],
+                    "graph_paths": retrieval.get("graph_ids") or [],
+                    "terminology_ids": retrieval.get("terminology_ids") or [],
+                    "case_id": case_id,
+                    "request_id": payload.get("request_id"),
+                },
+            )
+        )
+    return items
+
+
 class HttpHipAdapter:
     """Live HIP adapter over POST /ask. The generated answer is never treated as claim truth."""
 
@@ -97,36 +147,12 @@ class HttpHipAdapter:
                 timeout=10.0,
             )
             response.raise_for_status()
+        except httpx.TimeoutException as exc:
+            raise AdapterError("timeout", f"HIP request timed out: {exc}") from exc
         except httpx.HTTPError as exc:
             raise AdapterError("unavailable", f"HIP request failed: {exc}") from exc
-        body: dict[str, Any] = response.json()
-        if body.get("outcome") == "abstained":
-            return []
-        citations = body.get("citations") or []
-        retrieval = body.get("retrieval") or {}
-        items: list[EvidenceItem] = []
-        for index, citation in enumerate(citations[:top_k]):
-            passage_id = str(citation.get("passage_id") or f"unknown-{index}")
-            items.append(
-                EvidenceItem(
-                    evidence_id=f"hip-{passage_id}",
-                    source_id=str(citation.get("document_id") or "unknown"),
-                    source_version=str(citation.get("version") or "unknown"),
-                    passage_id=passage_id,
-                    section=str(citation.get("section") or ""),
-                    excerpt=str(citation.get("quote") or ""),
-                    locator=passage_id,
-                    retrieved_at="live",
-                    retrieval_config_hash="hip-ask-v1",
-                    stance="irrelevant",
-                    provenance={
-                        "adapter": "http_hip",
-                        "hip_answer_ignored": True,
-                        "fused_ids": retrieval.get("fused_ids") or [],
-                        "graph_paths": retrieval.get("graph_ids") or [],
-                        "terminology_ids": retrieval.get("terminology_ids") or [],
-                        "case_id": case_id,
-                    },
-                )
-            )
-        return items
+        try:
+            body = response.json()
+        except ValueError as exc:
+            raise AdapterError("malformed", "HIP response was not JSON") from exc
+        return map_hip_ask_response(body, case_id=case_id, top_k=top_k)

@@ -6,6 +6,9 @@ No.
 **Why ignore the HIP answer?**  
 HIP `/ask` generates text. EvidenceOps treats only citations as evidence.
 
+**Why did live HIP return no citations for the SYN-042 review question?**  
+HIP `/ask` abstains with `weak_support` on that meta-review wording. Claim reviews therefore send `claim_text` as the retrieval query. The review question itself still returns no live citations. Mock fixtures do not depend on query wording.
+
 **Why does CTKG return no candidates?**  
 The live `/normalise` contract does not include them. Inventing candidates would fake certainty.
 

@@ -14,6 +14,24 @@ def classify_route(request: EvidenceReviewRequest) -> str:
     return "simple"
 
 
+def retrieval_query(request: EvidenceReviewRequest) -> str:
+    """HIP /ask is extractive. Claim text is the evidence query; the review instruction is not."""
+
+    claim_text = (request.claim_text or "").strip()
+    if claim_text:
+        return claim_text[:500]
+    return request.question[:500]
+
+
+def retrieval_query_from_mapping(request: dict[str, object]) -> str:
+    """Same retrieval rule for graph state dictionaries."""
+
+    claim_text = str(request.get("claim_text") or "").strip()
+    if claim_text:
+        return claim_text[:500]
+    return str(request.get("question") or "")[:500]
+
+
 def build_plan(
     request: EvidenceReviewRequest,
     *,
@@ -35,7 +53,7 @@ def build_plan(
             PlanSubtask(
                 id="evidence-1",
                 role="evidence_researcher",
-                query=request.question[:500],
+                query=retrieval_query(request),
                 tools=["search_evidence"],
             )
         ]
@@ -59,7 +77,7 @@ def build_plan(
             PlanSubtask(
                 id="evidence-1",
                 role="evidence_researcher",
-                query=request.question[:500],
+                query=retrieval_query(request),
                 tools=["search_evidence"],
             )
         ]
@@ -124,7 +142,7 @@ def build_plan(
             skipped_roles=skipped,
         )
 
-    queries = request.partition_queries or [request.question[:500]]
+    queries = request.partition_queries or [retrieval_query(request)]
     # Deduplicate identical specialist queries.
     unique_queries: list[str] = []
     for item in queries:

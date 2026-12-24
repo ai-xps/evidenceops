@@ -50,6 +50,28 @@ def test_reference_assessor_contradicts_c17() -> None:
     assert result.implementation == "reference_synthetic"
 
 
+def test_reference_assessor_accepts_truncated_live_hip_quote() -> None:
+    evidence = [
+        EvidenceItem.model_validate(
+            {
+                **DEFAULT_EVIDENCE[0],
+                "excerpt": (
+                    "In this fictional teaching note, acute coronary syndrome is a parent disorder label. "
+                    "Chest pain is a finding, not a descendant of acute coronary "
+                ),
+                "stance": "contradicting",
+            }
+        )
+    ]
+    result = ReferenceClaimAssessor().assess(
+        claim_id="C-17",
+        claim_text="Chest pain is a descendant of acute coronary syndrome.",
+        evidence=evidence,
+        terminology=None,
+    )
+    assert result.status == "contradicted"
+
+
 def test_http_hip_mapping_ignores_answer(monkeypatch) -> None:
     class FakeResponse:
         status_code = 200

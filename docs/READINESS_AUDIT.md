@@ -1,5 +1,11 @@
 # Readiness audit — AI-XPS EvidenceOps
 
+## 24 December 2026 portfolio audit
+
+Local `main` matched `origin/main` at `3c0eba62580f3652750c1bcf571dadeb70ededa9`. Two untracked historical native reports were left untouched. The working tree was otherwise clean before this session's adapter and CI changes.
+
+See [PORTFOLIO_READINESS_AUDIT.md](PORTFOLIO_READINESS_AUDIT.md) for the five-repository matrix. The sections below remain historical.
+
 ## Post-publication reconciliation
 
 Public `main` is now `a5fd8f66851902aac2c2eb1e8e0d693ce497a213`, published as “Publish local model, Hermes, durable review, and M0 audit evidence.” GitHub CI run [#3](https://github.com/ai-xps/evidenceops/actions/runs/51426659365) succeeded. The M0 sections below remain the dated dirty-tree snapshot taken before that publication. They are historical provenance, not the current checkout state.

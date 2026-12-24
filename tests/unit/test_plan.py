@@ -1,4 +1,4 @@
-from evidenceops.application.graph.routing import build_plan, classify_route
+from evidenceops.application.graph.routing import build_plan, classify_route, retrieval_query
 from evidenceops.application.graph.validator import validate_plan
 from evidenceops.domain.contracts import EvidenceReviewRequest
 from evidenceops.domain.plan import ExecutionPlan, PlanSubtask, PlanValidationError
@@ -39,6 +39,26 @@ def test_standard_plan_validates() -> None:
     plan = build_plan(request, variant="C", max_concurrency=3, revision_limit=2)
     validate_plan(plan, max_concurrency=3)
     assert plan.route == "standard"
+    evidence = next(item for item in plan.subtasks if item.role == "evidence_researcher")
+    assert evidence.query == "Chest pain is a descendant of acute coronary syndrome."
+
+
+def test_claim_reviews_retrieve_with_claim_text() -> None:
+    request = EvidenceReviewRequest(
+        case_id="SYN-042",
+        claim_id="C-17",
+        question="Review the evidence in synthetic case SYN-042 and determine whether claim C-17 is adequately supported.",
+        claim_text="Chest pain is a descendant of acute coronary syndrome.",
+    )
+    assert retrieval_query(request) == "Chest pain is a descendant of acute coronary syndrome."
+
+
+def test_simple_lookups_retrieve_with_the_question() -> None:
+    request = EvidenceReviewRequest(
+        case_id="SYN-042",
+        question="What does the Northmere fictional ACS note say about chest pain?",
+    )
+    assert retrieval_query(request) == request.question
 
 
 def test_fair_variant_a_keeps_assessor_and_verifier() -> None:

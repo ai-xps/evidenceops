@@ -1,8 +1,10 @@
 # Implementation status
 
-Post-publication reconciliation: 23 December 2026. Public `main` is `a5fd8f66851902aac2c2eb1e8e0d693ce497a213`. The local checkout matched that commit and was clean at Stage 0.
+Current reconciliation: 24 December 2026. Public `main` is `3c0eba62580f3652750c1bcf571dadeb70ededa9`. GitHub CI [run 51439077226](https://github.com/ai-xps/evidenceops/actions/runs/51439077226) and docs [run 51439077183](https://github.com/ai-xps/evidenceops/actions/runs/51439077183) succeeded on that commit. Local work after this audit is uncommitted.
 
-Historical M0 notes that described a dirty tree ahead of `e587218` remain in [READINESS_AUDIT.md](READINESS_AUDIT.md). They are no longer the current status.
+The 23 December notes below remain historical. They described `a5fd8f6` and are no longer the current published baseline.
+
+Historical M0 notes that described a dirty tree ahead of `e587218` remain in [READINESS_AUDIT.md](READINESS_AUDIT.md).
 
 | Stage | Status | Evidence |
 | --- | --- | --- |
@@ -12,8 +14,8 @@ Historical M0 notes that described a dirty tree ahead of `e587218` remain in [RE
 | E18 native model runtime | Partial | Genuine Ollama `gemma3:4b` calls recorded; MLX unwired; default remains mock |
 | E19 Hermes isolation | Partial | Genuine local `gpt-oss:20b` invocation recorded; Nous auth still `invalid_grant` |
 | E21 model benchmark | In progress | Fair native A/B/C/D all 21/96; null multi-agent gain; token totals not aggregated |
-| E22 release gates | In progress | Local mock/Postgres tests pass; live HIP/CTKG and native quality remain separate |
-| E23 portfolio pack | In progress | Docs must match `a5fd8f6` and later verified runs |
+| E22 release gates | In progress | Local mock/Postgres tests pass; live adapter contracts now fail closed; native quality remains separate |
+| E23 portfolio pack | In progress | Docs must match `3c0eba6` plus later verified local work |
 | M6 AWS | Not started | prepare-only; $0 spend |
 
 Public CI run [#3](https://github.com/ai-xps/evidenceops/actions/runs/51426659365) and docs run [#3](https://github.com/ai-xps/evidenceops/actions/runs/51426659186) succeeded on `a5fd8f6`. CI uses mocks. It does not execute native-model or Hermes benchmarks and does not deploy AWS.
@@ -35,4 +37,17 @@ After fairness and durability tests:
 
 Fair native report recorded: A/B/C/D all 21/96. Live HIP/CTKG health checks on ports 8000/8001 were blocked in this environment.
 
-Next action: keep E21–E23 in progress until token/citation aggregates, live adapter contracts, and remaining release gates have evidence.
+24 December 2026 local verification after fail-closed adapters and claim-text retrieval, still uncommitted at the time of this note:
+
+- `uv run ruff check src tests scripts evals`: passed
+- `uv run mypy src/evidenceops`: 74 files, no issues
+- Postgres URL set and live HIP/CTKG available: 85 passed
+- Without Postgres URL: 81 passed, 4 skipped
+- Live adapter suite plus live C-17 review passed after HIP/CTKG were started
+- Mock demo: C-17 `contradicted`
+- Live HIP `/ask` on the SYN-042 review question abstained with `weak_support` and returned no citations
+- Live HIP `/ask` on the C-17 claim text returned a versioned `northmere-acs-chest-pain` citation
+- Live EvidenceOps C-17, retrieving with `claim_text`, returned `contradicted` with that citation
+- Live CTKG `/normalise` matched `CTKG-ACS-0010` on `synthetic-acs-2026.12.1`
+
+Remaining E21–E23 gates stay open: native quality, Hermes Nous auth, and portfolio publication. Live C-17 is a local teaching retrieval check, not a clinical result.

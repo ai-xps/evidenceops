@@ -1,18 +1,33 @@
 # AI-XPS EvidenceOps
 
+[![CI](https://github.com/ai-xps/evidenceops/actions/workflows/ci.yml/badge.svg)](https://github.com/ai-xps/evidenceops/actions/workflows/ci.yml)
+[![Docs](https://github.com/ai-xps/evidenceops/actions/workflows/docs.yml/badge.svg)](https://github.com/ai-xps/evidenceops/actions/workflows/docs.yml)
+[![Nightly](https://github.com/ai-xps/evidenceops/actions/workflows/nightly.yml/badge.svg)](https://github.com/ai-xps/evidenceops/actions/workflows/nightly.yml)
+
 Bounded multi-agent evidence review for **synthetic healthcare teaching cases**.
 
 **Teaching and portfolio system. Not production-ready. Not clinically validated. Not for patient care.** See [SAFETY.md](SAFETY.md).
 
-Public repository: `https://github.com/ai-xps/evidenceops`
+Public repository: [https://github.com/ai-xps/evidenceops](https://github.com/ai-xps/evidenceops)
 
 **Reviewing this project?** Start with the [10-minute portfolio review](docs/PORTFOLIO_REVIEW.md). For the aim, objectives, and success criteria, read [docs/PROJECT.md](docs/PROJECT.md).
+
+## Related public repositories
+
+These stay separate. EvidenceOps talks to HIP and CTKG over HTTP. It does not import their packages as the default path.
+
+| Repository | Role here |
+| --- | --- |
+| [healthcare-intel-platform](https://github.com/ai-xps/healthcare-intel-platform) | Citation retrieval via `POST /ask`. Generated answers are ignored. |
+| [clinical-term-kg](https://github.com/ai-xps/clinical-term-kg) | Terminology via `POST /normalise`. Candidates are never invented. |
+| [agent-reliability-benchmark](https://github.com/ai-xps/agent-reliability-benchmark) | Separate tool-use reliability harness. EvidenceOps owns `evals/`. |
+| [llm-inference-benchmark](https://github.com/ai-xps/llm-inference-benchmark) | Separate local inference measurements. Not an EvidenceOps scoreboard. |
 
 ## Purpose and status
 
 EvidenceOps shows whether a claim about a fictional Northmere case is supported by cited teaching evidence, with policy, traces, and human review.
 
-Status on 23 December 2026: public `main` is `a5fd8f6`. Mock-by-default remains the default. Genuine local Ollama native-model and isolated Hermes runs are recorded separately. Live HIP/CTKG adapters stay unused unless explicitly enabled. AWS work is prepare-only. This is not production-ready and not clinically validated.
+Status on 24 December 2026: public `main` is `3c0eba6` until this increment is published. Mock-by-default remains the default. Genuine local Ollama native-model and isolated Hermes runs are recorded separately. Live HIP/CTKG adapters stay unused unless explicitly enabled. Live `/ask` and `/normalise` payloads are schema-checked and fail closed. Claim reviews retrieve with `claim_text`, because live HIP `/ask` abstains on the meta-review question. AWS work is prepare-only. This is not production-ready and not clinically validated.
 
 ## Capabilities and non-goals
 
@@ -98,7 +113,7 @@ Details: [docs/orchestration.md](docs/orchestration.md).
       "provenance": {
         "adapter": "mock_hip",
         "hip_answer_ignored": true,
-        "query": "Review the evidence in synthetic case SYN-042 and determine whether claim C-17 is adequately supported.",
+        "query": "Chest pain is a descendant of acute coronary syndrome.",
         "case_id": "SYN-042"
       }
     }
@@ -226,6 +241,12 @@ Copy `.env.example`. Important settings:
 ## Development and tests
 
 ```bash
+bash scripts/validate.sh
+```
+
+`scripts/validate.sh` runs Ruff, mypy, pytest, README checks, scenario generation and the mock held-out suite. Equivalent individual commands remain:
+
+```bash
 uv run ruff check src tests scripts evals
 uv run mypy src/evidenceops
 uv run pytest -q
@@ -275,6 +296,7 @@ Read [docs/limitations.md](docs/limitations.md) and [docs/faq.md](docs/faq.md) b
 - [docs/PORTFOLIO_REVIEW.md](docs/PORTFOLIO_REVIEW.md) — short public walkthrough
 - [docs/SETUP.md](docs/SETUP.md) — install and Compose
 - [docs/READINESS_AUDIT.md](docs/READINESS_AUDIT.md) — E0 audit
+- [docs/PORTFOLIO_READINESS_AUDIT.md](docs/PORTFOLIO_READINESS_AUDIT.md) — 24 December 2026 portfolio matrix
 - [docs/CONCERNS.md](docs/CONCERNS.md) — concerns register
 - [docs/verification.md](docs/verification.md) — command evidence
 - [docs/SCORECARD.md](docs/SCORECARD.md) — implementation scorecard

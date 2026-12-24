@@ -9,6 +9,7 @@
 - `gemma3:4b` cannot drive Hermes tools. `qwen3:8b` is below the Hermes 64K context minimum.
 - AWS CLI was absent during implementation. Terraform is prepare-only.
 - HIP has no retrieve-only HTTP route. Live mode maps `/ask` citations and ignores the answer.
+- Live HIP `/ask` abstains on the published SYN-042 review question. Claim reviews therefore retrieve with `claim_text`. The review question itself still returns no live citations. Mock fixtures ignore query wording.
 - CTKG `/normalise` returns no candidates.
 - Offline A/B/C/D numbers are mock measurements. Native paired numbers remain a local sample, not a clinical result.
 - Memory checkpoints are not restart-safe. Durable review uses the Compose Postgres operator path.

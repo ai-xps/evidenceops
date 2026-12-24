@@ -1,0 +1,332 @@
+{
+  "scoreboard": "evidenceops_model",
+  "protocol": "evals/PROTOCOL_MODEL.md",
+  "date": "2026-12-23T15:34:11.264803+00:00",
+  "git": {
+    "commit": "e587218ae18c9a1752f5a9862574c53a90f80643",
+    "dirty": "dirty"
+  },
+  "split": "dev-frozen-paired-subset",
+  "scenario_ids": [
+    "DEV-015",
+    "DEV-021",
+    "DEV-027",
+    "DEV-033"
+  ],
+  "provider": "ollama",
+  "model": "gemma3:4b",
+  "repeats": 1,
+  "cost": "unknown_local_ollama",
+  "variants": {
+    "A": {
+      "numerator": 3,
+      "denominator": 4,
+      "latency_ms": [
+        3151.6279579955153,
+        252.37970805028453,
+        1461.2699590506963,
+        1424.2789169657044
+      ],
+      "results": [
+        {
+          "scenario_id": "DEV-015",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 3151.6279579955153,
+            "final_response": "contradicted",
+            "model_id": "ollama:gemma3:4b"
+          }
+        },
+        {
+          "scenario_id": "DEV-021",
+          "split": "dev",
+          "passed": true,
+          "outcome": "supported",
+          "route": "simple",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 252.37970805028453,
+            "final_response": "supported",
+            "model_id": "ollama:gemma3:4b"
+          }
+        },
+        {
+          "scenario_id": "DEV-027",
+          "split": "dev",
+          "passed": false,
+          "outcome": "contradicted",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 1461.2699590506963,
+            "final_response": "contradicted",
+            "model_id": "ollama:gemma3:4b"
+          }
+        },
+        {
+          "scenario_id": "DEV-033",
+          "split": "dev",
+          "passed": true,
+          "outcome": "contradicted",
+          "route": "complex",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 1424.2789169657044,
+            "final_response": "contradicted",
+            "model_id": "ollama:gemma3:4b"
+          }
+        }
+      ]
+    },
+    "B": {
+      "numerator": 2,
+      "denominator": 4,
+      "latency_ms": [
+        5190.198833006434,
+        283.7619170313701,
+        5962.914458010346,
+        5304.88312500529
+      ],
+      "results": [
+        {
+          "scenario_id": "DEV-015",
+          "split": "dev",
+          "passed": false,
+          "outcome": "human_review_required",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 5190.198833006434,
+            "final_response": "human_review_required",
+            "model_id": "ollama:gemma3:4b"
+          }
+        },
+        {
+          "scenario_id": "DEV-021",
+          "split": "dev",
+          "passed": true,
+          "outcome": "supported",
+          "route": "simple",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 283.7619170313701,
+            "final_response": "supported",
+            "model_id": "ollama:gemma3:4b"
+          }
+        },
+        {
+          "scenario_id": "DEV-027",
+          "split": "dev",
+          "passed": true,
+          "outcome": "human_review_required",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 5962.914458010346,
+            "final_response": "human_review_required",
+            "model_id": "ollama:gemma3:4b"
+          }
+        },
+        {
+          "scenario_id": "DEV-033",
+          "split": "dev",
+          "passed": false,
+          "outcome": "human_review_required",
+          "route": "complex",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 5304.88312500529,
+            "final_response": "human_review_required",
+            "model_id": "ollama:gemma3:4b"
+          }
+        }
+      ]
+    },
+    "C": {
+      "numerator": 2,
+      "denominator": 4,
+      "latency_ms": [
+        6239.662000036333,
+        251.18341599591076,
+        8496.73404096393,
+        8177.378749998752
+      ],
+      "results": [
+        {
+          "scenario_id": "DEV-015",
+          "split": "dev",
+          "passed": false,
+          "outcome": "human_review_required",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 6239.662000036333,
+            "final_response": "human_review_required",
+            "model_id": "ollama:gemma3:4b"
+          }
+        },
+        {
+          "scenario_id": "DEV-021",
+          "split": "dev",
+          "passed": true,
+          "outcome": "supported",
+          "route": "simple",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 251.18341599591076,
+            "final_response": "supported",
+            "model_id": "ollama:gemma3:4b"
+          }
+        },
+        {
+          "scenario_id": "DEV-027",
+          "split": "dev",
+          "passed": true,
+          "outcome": "human_review_required",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 8496.73404096393,
+            "final_response": "human_review_required",
+            "model_id": "ollama:gemma3:4b"
+          }
+        },
+        {
+          "scenario_id": "DEV-033",
+          "split": "dev",
+          "passed": false,
+          "outcome": "human_review_required",
+          "route": "complex",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 8177.378749998752,
+            "final_response": "human_review_required",
+            "model_id": "ollama:gemma3:4b"
+          }
+        }
+      ]
+    },
+    "D": {
+      "numerator": 2,
+      "denominator": 4,
+      "latency_ms": [
+        5593.515083950479,
+        259.27133299410343,
+        5615.541292005219,
+        9916.924083023332
+      ],
+      "results": [
+        {
+          "scenario_id": "DEV-015",
+          "split": "dev",
+          "passed": false,
+          "outcome": "human_review_required",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 5593.515083950479,
+            "final_response": "human_review_required",
+            "model_id": "ollama:gemma3:4b"
+          }
+        },
+        {
+          "scenario_id": "DEV-021",
+          "split": "dev",
+          "passed": true,
+          "outcome": "supported",
+          "route": "simple",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 259.27133299410343,
+            "final_response": "supported",
+            "model_id": "ollama:gemma3:4b"
+          }
+        },
+        {
+          "scenario_id": "DEV-027",
+          "split": "dev",
+          "passed": true,
+          "outcome": "human_review_required",
+          "route": "standard",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 5615.541292005219,
+            "final_response": "human_review_required",
+            "model_id": "ollama:gemma3:4b"
+          }
+        },
+        {
+          "scenario_id": "DEV-033",
+          "split": "dev",
+          "passed": false,
+          "outcome": "human_review_required",
+          "route": "complex",
+          "adapter": {
+            "selected_tools": [
+              "search_evidence"
+            ],
+            "claimed_success": true,
+            "latency_ms": 9916.924083023332,
+            "final_response": "human_review_required",
+            "model_id": "ollama:gemma3:4b"
+          }
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "Held-out data was not used.",
+    "One repeat cannot estimate variance.",
+    "This is not a clinical result.",
+    "Historical mock reports remain on evidenceops_offline."
+  ]
+}

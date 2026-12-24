@@ -1,8 +1,18 @@
 # Results
 
-Recorded 23 December 2026. These are not clinical results.
+Recorded 23 December 2026, with a 24 December 2026 adapter-contract addendum. These are not clinical results.
 
-Current code baseline after publication: `a5fd8f6`. Historical mock, native-model and Hermes runs below keep their original conditions. A later fair comparison, if recorded, supersedes the four-case native table for orchestration ranking only.
+Current published code baseline: `3c0eba6`. Historical mock, native-model and Hermes runs below keep their original conditions. A later fair comparison, if recorded, supersedes the four-case native table for orchestration ranking only.
+
+## 24 December 2026 addendum
+
+Local re-run on `3c0eba6` plus fail-closed adapters and claim-text retrieval:
+
+- Mock held-out: 120/120. Historical 23 December report remains in git history.
+- Live HIP/CTKG contract tests passed after the local services were started.
+- Live HIP abstained on the SYN-042 review question and returned citations for the C-17 claim text.
+- Live EvidenceOps C-17, retrieving with `claim_text`, returned `contradicted` with a versioned `northmere-acs-chest-pain` citation.
+- This addendum is not a native-model or Hermes score.
 
 ## Scoreboards
 

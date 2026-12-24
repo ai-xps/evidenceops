@@ -17,7 +17,7 @@
       "provenance": {
         "adapter": "mock_hip",
         "hip_answer_ignored": true,
-        "query": "Review the evidence in synthetic case SYN-042 and determine whether claim C-17 is adequately supported.",
+        "query": "Chest pain is a descendant of acute coronary syndrome.",
         "case_id": "SYN-042"
       }
     },
@@ -35,7 +35,7 @@
       "provenance": {
         "adapter": "mock_hip",
         "hip_answer_ignored": true,
-        "query": "Review the evidence in synthetic case SYN-042 and determine whether claim C-17 is adequately supported.",
+        "query": "Chest pain is a descendant of acute coronary syndrome.",
         "case_id": "SYN-042"
       }
     },
@@ -53,7 +53,7 @@
       "provenance": {
         "adapter": "mock_hip",
         "hip_answer_ignored": true,
-        "query": "Review the evidence in synthetic case SYN-042 and determine whether claim C-17 is adequately supported.",
+        "query": "Chest pain is a descendant of acute coronary syndrome.",
         "case_id": "SYN-042"
       }
     }

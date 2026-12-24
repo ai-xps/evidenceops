@@ -14,5 +14,6 @@
 | C10 | High | Open | Durable review requires Postgres checkpoints. Compose/operator path is documented; memory remains the process and CI default and is not restart-safe |
 | C11 | Medium | Open | MLX works on the host and is not wired into EvidenceOps |
 | C12 | Medium | Closed | Implementation was published on `main` `a5fd8f6`; remaining work is fairness, sample size, and residual gates |
+| C13 | High | Mitigated | Live HIP `/ask` still abstains on the SYN-042 review question. Claim reviews now retrieve with `claim_text`, which returns versioned ACS citations. The review question itself remains a live abstention. |
 
 No undisposed critical integrity finding is recorded for the tested local environment, subject to [verification.md](verification.md).

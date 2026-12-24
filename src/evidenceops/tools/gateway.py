@@ -12,10 +12,14 @@ from evidenceops.application.graph.cache import ProvenanceCache
 from evidenceops.domain.contracts import ToolExecutionResult
 from evidenceops.domain.policy import PolicyDecision
 from evidenceops.domain.roles import ROLE_TOOLS
+from evidenceops.integrations.base import AdapterError
 from evidenceops.persistence.repositories import Repository
 from evidenceops.tools.executor import ToolExecutor
 from evidenceops.tools.registry import FORBIDDEN_TOOLS, get_tool
 from evidenceops.tools.schemas import TOOL_INPUT_MODELS
+
+# Contract failures are not transient. Retrying them would hide a fail-closed boundary.
+NON_RETRYABLE_ADAPTER_CATEGORIES = frozenset({"malformed", "schema_invalid"})
 
 
 class PolicyGateway:
@@ -167,6 +171,11 @@ class PolicyGateway:
                     execution_id=execution_id,
                     metadata={"cache": "miss" if cache_key else "disabled"},
                 )
+            except AdapterError as exc:
+                last_error = f"{exc.category}: {exc}"
+                if exc.category in NON_RETRYABLE_ADAPTER_CATEGORIES or retries >= spec.max_retries:
+                    break
+                retries += 1
             except Exception as exc:  # noqa: BLE001
                 last_error = str(exc)
                 if retries >= spec.max_retries:

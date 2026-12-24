@@ -43,7 +43,8 @@ class ReferenceClaimAssessor:
             "descendant of acute coronary syndrome" in claim
             and "not a descendant of acute coronary syndrome" not in claim
         )
-        finding_not_descendant = "not a descendant of acute coronary syndrome" in excerpts
+        # Live HIP quotes can truncate the final word. Keep the ACS descendant denial intact.
+        finding_not_descendant = "not a descendant of acute coronary" in excerpts
         finding_claim = "finding, not a descendant" in claim
         troponin_threshold = "troponin threshold" in claim
 
@@ -51,7 +52,7 @@ class ReferenceClaimAssessor:
             contradicting = [
                 item.evidence_id
                 for item in evidence
-                if "not a descendant of acute coronary syndrome" in item.excerpt.lower()
+                if "not a descendant of acute coronary" in item.excerpt.lower()
             ]
             status = "contradicted"
             rationale = (
@@ -62,7 +63,7 @@ class ReferenceClaimAssessor:
             supporting = [
                 item.evidence_id
                 for item in evidence
-                if "not a descendant of acute coronary syndrome" in item.excerpt.lower()
+                if "not a descendant of acute coronary" in item.excerpt.lower()
             ]
             status = "supported"
             rationale = "The cited ACS overview matches the claim wording."

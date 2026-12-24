@@ -7,7 +7,7 @@ from typing import Any
 from langgraph.types import interrupt
 
 from evidenceops.application.graph.context import current_budget, current_gateway, current_repo
-from evidenceops.application.graph.routing import build_plan
+from evidenceops.application.graph.routing import build_plan, retrieval_query_from_mapping
 from evidenceops.application.graph.state import GraphState
 from evidenceops.application.graph.validator import validate_plan
 from evidenceops.config import get_settings
@@ -86,7 +86,7 @@ def route_node(state: GraphState) -> dict[str, Any]:
 
 def evidence_researcher(state: GraphState) -> dict[str, Any]:
     request = state.get("request") or {}
-    query = (state.get("query") or request.get("question") or "")[:500]
+    query = (state.get("query") or retrieval_query_from_mapping(request) or "")[:500]
     runtime = get_runtime()
     if runtime.worker_mode == "native_model" and runtime.provider is not None:
         from evidenceops.agents.native import NativeModelRoleWorker
