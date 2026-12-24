@@ -306,6 +306,7 @@ Read [docs/limitations.md](docs/limitations.md) and [docs/faq.md](docs/faq.md) b
 - [docs/SETUP.md](docs/SETUP.md) — install and Compose
 - [docs/SNOMED_UK.md](docs/SNOMED_UK.md) — featured opt-in licensed UK SNOMED CT path
 - [docs/AWS_STAGING.md](docs/AWS_STAGING.md) — `eu-west-2` prepare-only staging sketch
+- [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md) — prepare-only AWS trust boundaries
 - [docs/CAPABILITY_GATES.md](docs/CAPABILITY_GATES.md) — AWS 7.5 and operations 6.5 remain until evidence exists
 - [docs/RUNBOOK.md](docs/RUNBOOK.md) — local start, restore, and rollback
 - [docs/READINESS_AUDIT.md](docs/READINESS_AUDIT.md) — E0 audit

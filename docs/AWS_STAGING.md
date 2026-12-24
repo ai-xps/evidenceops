@@ -21,6 +21,20 @@ This page is the `eu-west-2` prepare track. Local Compose, HIP, CTKG, and opt-in
 
 `infra/terraform` keeps `enable_paid_resources=false`. `terraform validate` must not create resources.
 
+```mermaid
+flowchart LR
+  User[Reviewer] --> ALB[ALB]
+  ALB --> API[ECS Fargate EvidenceOps]
+  API --> RDS[Private RDS Postgres]
+  API --> VPCE[VPC endpoints]
+  VPCE --> ECR[ECR]
+  VPCE --> Logs[CloudWatch Logs]
+  VPCE --> Secrets[Secrets Manager]
+  CI[GitHub Actions OIDC] -.-> API
+```
+
+The diagram is the intended later shape. Nothing in it is created while `enable_paid_resources=false`. See [THREAT_MODEL.md](THREAT_MODEL.md).
+
 ## Licence boundary
 
 - Default terminology stays synthetic CTKG.
