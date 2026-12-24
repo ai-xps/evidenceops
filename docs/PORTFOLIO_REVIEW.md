@@ -8,7 +8,7 @@
 6. Read [RESULTS.md](RESULTS.md) for mock, native-model, and Hermes denominators.
 7. Read [limitations.md](limitations.md) and [RELEASE_GATES.md](RELEASE_GATES.md) before treating any score as a product claim.
 8. Optional: inspect a native-model or Hermes command in the README. Those runs are local and opt-in.
-9. Optional live check: start HIP on port 8000 and CTKG on port 8001, then run `uv run pytest -q tests/integration/test_live_c17_review.py`. That path retrieves with the C-17 claim text. The published review question still abstains on live HIP.
+9. Optional live check: start HIP on port 8000 and CTKG on port 8001, then run `uv run pytest -q tests/integration/test_live_c17_review.py`. That path retrieves with the C-17 claim text through HIP `/retrieve`. The published review question still abstains on live HIP `/ask`.
 10. Optional operator loop: `bash scripts/run_local_loop.sh` on port `8081` with Compose Postgres. Default terminology is CTKG. If local Snowstorm is healthy, the loop also records the opt-in UK SNOMED CT pass, then reconfirms `CTKG-ACS-0010`. See [SNOMED_UK.md](SNOMED_UK.md).
 11. Optional AWS prepare check: read [AWS_STAGING.md](AWS_STAGING.md) and run `terraform validate` in `infra/terraform`. No apply.
 

@@ -72,6 +72,7 @@ def main() -> int:
         "model": model,
         "repeats": repeats,
         "cost": "unknown_local_ollama" if provider == "ollama" else "unknown",
+        "token_totals": {},
         "variants": {},
         "paired_vs_a": {},
         "limitations": [
@@ -101,6 +102,9 @@ def main() -> int:
     for variant in ["A", "B", "C", "D"]:
         repeat_rows = []
         latencies: list[float] = []
+        input_tokens = 0
+        output_tokens = 0
+        model_calls = 0
         passed_total = 0
         denom_total = 0
         for repeat in range(1, repeats + 1):
@@ -111,6 +115,9 @@ def main() -> int:
                 row["adapter"]["model_id"] = f"{provider}:{model}"
                 results.append(row)
                 latencies.append(float(row["adapter"]["latency_ms"]))
+                input_tokens += int(row.get("input_tokens") or 0)
+                output_tokens += int(row.get("output_tokens") or 0)
+                model_calls += int(row.get("model_calls") or 0)
             passed = sum(1 for item in results if item["passed"])
             passed_total += passed
             denom_total += len(results)
@@ -123,6 +130,15 @@ def main() -> int:
             "latency_p50_ms": _percentile(latencies, 0.50),
             "latency_p95_ms": _percentile(latencies, 0.95),
             "latency_mean_ms": statistics.mean(latencies) if latencies else None,
+            "model_calls": model_calls,
+            "input_tokens": input_tokens,
+            "output_tokens": output_tokens,
+        }
+        report["token_totals"][variant] = {
+            "model_calls": model_calls,
+            "input_tokens": input_tokens,
+            "output_tokens": output_tokens,
+            "cost": "unknown_local",
         }
     baseline = report["variants"]["A"]["repeats"]
     for variant in ["B", "C", "D"]:
@@ -156,13 +172,14 @@ def main() -> int:
         "",
         "Primary A shares verifier and review gates. A0 is excluded. Not a mock result.",
         "",
-        "| Variant | Passed | Denominator | P50 ms | P95 ms |",
-        "| --- | --- | --- | --- | --- |",
+        "| Variant | Passed | Denominator | P50 ms | P95 ms | Input tokens | Output tokens |",
+        "| --- | --- | --- | --- | --- | --- | --- |",
     ]
     for variant, payload in report["variants"].items():
         lines.append(
             f"| {variant} | {payload['numerator']} | {payload['denominator']} | "
-            f"{payload['latency_p50_ms']:.1f} | {payload['latency_p95_ms']:.1f} |"
+            f"{payload['latency_p50_ms']:.1f} | {payload['latency_p95_ms']:.1f} | "
+            f"{payload.get('input_tokens', 0)} | {payload.get('output_tokens', 0)} |"
         )
     lines += ["", "## Paired differences versus A", ""]
     for variant, payload in report["paired_vs_a"].items():

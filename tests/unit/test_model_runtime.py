@@ -88,6 +88,45 @@ def test_mock_mode_has_no_provider() -> None:
     assert build_provider(settings) is None
 
 
+def test_mlx_provider_uses_local_openai_compat_endpoint() -> None:
+    settings = Settings(
+        evidenceops_worker_mode="native_model",
+        evidenceops_model_provider="mlx",
+        evidenceops_model_name="mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    )
+    provider = build_provider(settings)
+    assert provider is not None
+    assert provider.name == "mlx"
+    assert provider.model == "mlx-community/Qwen2.5-1.5B-Instruct-4bit"
+    assert provider.base_url == "http://127.0.0.1:8082/v1"
+
+
+def test_mlx_provider_fails_closed_when_server_is_down() -> None:
+    settings = Settings(
+        evidenceops_worker_mode="native_model",
+        evidenceops_model_provider="mlx",
+        evidenceops_model_name="mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+        evidenceops_model_base_url="http://127.0.0.1:9/v1",
+        evidenceops_model_timeout_seconds=1,
+    )
+    provider = build_provider(settings)
+    assert provider is not None
+    from evidenceops.models.contracts import ModelMessage, ModelRequest
+
+    try:
+        provider.complete(
+            ModelRequest(
+                role="claim_assessor",
+                prompt_version="test",
+                messages=[ModelMessage(role="user", content="Return JSON.")],
+                timeout_seconds=1,
+            )
+        )
+        raise AssertionError("missing MLX server must fail closed")
+    except ModelProviderError as exc:
+        assert exc.category in {"unavailable", "timeout"}
+
+
 def test_claim_assessment_rejects_invalid_status() -> None:
     try:
         ModelClaimAssessment.model_validate(

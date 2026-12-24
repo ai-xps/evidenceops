@@ -42,6 +42,12 @@ jobs:
       - run: uv run mypy src/evidenceops
       - run: uv run alembic upgrade head
       - run: uv run pytest -q
+      - name: Postgres checkpointer durability
+        env:
+          EVIDENCEOPS_DATABASE_URL: postgresql+psycopg://evidenceops:evidenceops@localhost:5433/evidenceops
+          EVIDENCEOPS_TEST_POSTGRES_URL: postgresql+psycopg://evidenceops:evidenceops@localhost:5433/evidenceops
+          EVIDENCEOPS_CHECKPOINTER: postgres
+        run: uv run pytest -q tests/integration/test_postgres_review_restart.py tests/integration/test_postgres_checkpointer_ci.py tests/integration/test_persistence.py
       - run: uv run python scripts/check_readme.py
       - run: uv run python evals/generate_scenarios.py
       - run: uv run python evals/run_heldout.py

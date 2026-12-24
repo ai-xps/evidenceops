@@ -100,7 +100,13 @@ Each variant scored 7/32 on every repeat. Paired comparison versus A: 96 ties, 0
 
 Passing cases were the same for every variant: C-18 `supported` (`DEV-019`), simple lookups (`DEV-021`, `DEV-023`, `DEV-039`), and the three review cases (`DEV-025`–`DEV-027`). Primary A reached `awaiting_review` on `DEV-027`. The remaining 25 cases per repeat escalated to `human_review_required`, including gold-label `contradicted` and `insufficient_evidence` claims.
 
-This is a null result. No multi-agent quality gain was measured. Prefer A unless a later measured gain justifies extra latency, tokens and maintenance. Token and cost totals were not aggregated in this run; cost remains `unknown`. This is not a clinical result.
+This is a null result. No multi-agent quality gain was measured. Prefer A unless a later measured gain justifies extra latency, tokens and maintenance. Token and cost totals were not aggregated in this historical run; cost remains `unknown`. Later harness code records per-run token totals. This is not a clinical result.
+
+## MLX probe
+
+Scoreboard: `evidenceops_model`. Provider: `mlx`. Model: `mlx-community/Qwen2.5-1.5B-Instruct-4bit` through `mlx_lm.server` on `127.0.0.1:8082`.
+
+On 24 December 2026 a genuine SYN-042 run made four recorded MLX calls. Terminology succeeded. The researcher and assessor calls failed closed. The task escalated to `human_review_required`. This is wiring evidence, not a quality score and not comparable to the Ollama `gemma3:4b` 21/96 table.
 
 ## Hermes
 

@@ -10,10 +10,10 @@ Historical M0 notes that described a dirty tree ahead of `e587218` remain in [RE
 | --- | --- | --- |
 | M0 / E0 audit | Historical snapshot preserved | [READINESS_AUDIT.md](READINESS_AUDIT.md) |
 | Mock scaffold and API slice | Done | C-17 `contradicted`; credential-free demo |
-| E20 review durability | Partial | Postgres restart tests exist; Compose uses Postgres checkpoints; process/CI default remains memory |
-| E18 native model runtime | Partial | Genuine Ollama `gemma3:4b` calls recorded; MLX unwired; default remains mock |
+| E20 review durability | Partial | Postgres restart and CI checkpointer tests exist; Compose uses Postgres checkpoints; unit-test default remains memory |
+| E18 native model runtime | Partial | Genuine Ollama `gemma3:4b` calls recorded; MLX provider wired; SYN-042 MLX probe escalated to human review; default remains mock |
 | E19 Hermes isolation | Partial | Genuine local `gpt-oss:20b` invocation recorded; Nous auth still `invalid_grant` |
-| E21 model benchmark | In progress | Fair native A/B/C/D all 21/96; null multi-agent gain; token totals not aggregated |
+| E21 model benchmark | In progress | Fair native A/B/C/D all 21/96; null multi-agent gain; harness now records per-run token totals; historical 21/96 token table remains unaggregated |
 | E22 release gates | In progress | Local mock/Postgres tests pass; live adapter contracts fail closed; Snowstorm fail-closed cases added; native quality remains separate |
 | E23 portfolio pack | In progress | Operator loop, SNOMED walkthrough, and AWS prepare notes exist locally; native and Hermes gates remain separate |
 | M6 AWS | Prepare-only validated | `eu-west-2` sketch with `enable_paid_resources=false`; `terraform fmt -check`, `init -backend=false`, and `validate` succeeded on 24 December 2026; no apply; $0 spend |
@@ -57,5 +57,15 @@ Fair native report recorded: A/B/C/D all 21/96. Live HIP/CTKG health checks on p
 - `/metrics` redacted; restore recovered 17 tables
 - Pytest 99 passed with Postgres URL
 - AWS remains prepare-only
+
+24 December 2026 retrieve, durability, and MLX increment:
+
+- HIP `POST /retrieve` returns citations without calling the writer
+- EvidenceOps live adapter prefers `/retrieve` and falls back to `/ask` on 404
+- Live C-17 with `claim_text` remained `contradicted` with versioned ACS citations
+- CI and `validate.sh` run the Postgres checkpointer path
+- `uv run pytest` with Postgres and live HIP/CTKG: 112 passed
+- MLX provider talks to `mlx_lm.server` on 8082; missing server fails closed
+- Genuine MLX SYN-042 probe: terminology call succeeded; researcher and assessor failed closed; outcome `human_review_required`
 
 Remaining E21–E23 gates stay open: native quality, Hermes Nous auth, and portfolio publication. Live C-17 is a local teaching retrieval check, not a clinical result.

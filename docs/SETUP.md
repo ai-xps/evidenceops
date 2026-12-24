@@ -36,7 +36,7 @@ Live HIP/CTKG tests are marked `live` and skip unless those services are healthy
 uv run pytest -q tests/integration/test_live_hip_ctkg.py tests/integration/test_live_c17_review.py
 ```
 
-Claim reviews retrieve with `claim_text`. The published SYN-042 review question still abstains on live HIP `/ask`.
+Claim reviews retrieve with `claim_text`. Live EvidenceOps prefers HIP `POST /retrieve`. The published SYN-042 review question still abstains on live HIP `/ask`.
 
 Default terminology remains synthetic CTKG. Licensed UK SNOMED CT is the featured opt-in path. Keep `EVIDENCEOPS_TERMINOLOGY_MODE=ctkg` unless Snowstorm is loaded from TRUD item 101 and the local map exists. See [SNOMED_UK.md](SNOMED_UK.md).
 

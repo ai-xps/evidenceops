@@ -96,10 +96,60 @@ def test_http_hip_mapping_ignores_answer(monkeypatch) -> None:
                 "retrieval": {"fused_ids": ["p1"]},
             }
 
-    monkeypatch.setattr("evidenceops.integrations.hip.httpx.post", lambda *args, **kwargs: FakeResponse())
+    def fake_post(url, *args, **kwargs):
+        if str(url).endswith("/retrieve"):
+            class RetrieveResponse:
+                status_code = 404
+
+                def raise_for_status(self) -> None:
+                    return None
+
+                def json(self):
+                    return {"detail": "Not Found"}
+
+            return RetrieveResponse()
+        return FakeResponse()
+
+    monkeypatch.setattr("evidenceops.integrations.hip.httpx.post", fake_post)
     from evidenceops.config import Settings
 
     items = HttpHipAdapter(Settings()).search("chest pain", "SYN-042", 5)
     assert items[0].excerpt.startswith("Chest pain is a finding")
     assert items[0].provenance["hip_answer_ignored"] is True
+    assert items[0].provenance["hip_route"] == "ask"
     assert "this must not become claim truth" not in items[0].excerpt
+
+
+def test_http_hip_prefers_retrieve_and_rejects_generated_answer(monkeypatch) -> None:
+    class RetrieveOk:
+        status_code = 200
+
+        def raise_for_status(self) -> None:
+            return None
+
+        def json(self):
+            return {
+                "outcome": "retrieved",
+                "citations": [
+                    {
+                        "passage_id": "p1",
+                        "document_id": "northmere-acs-chest-pain",
+                        "version": "1",
+                        "section": "ACS overview",
+                        "quote": "Chest pain is a finding, not a descendant of acute coronary syndrome.",
+                    }
+                ],
+                "retrieval": {"fused_ids": ["p1"]},
+            }
+
+    def fake_post(url, *args, **kwargs):
+        if str(url).endswith("/retrieve"):
+            return RetrieveOk()
+        raise AssertionError("live adapter must not call /ask when /retrieve succeeds")
+
+    monkeypatch.setattr("evidenceops.integrations.hip.httpx.post", fake_post)
+    from evidenceops.config import Settings
+
+    items = HttpHipAdapter(Settings()).search("chest pain", "SYN-042", 5)
+    assert items[0].provenance["hip_route"] == "retrieve"
+    assert items[0].retrieval_config_hash == "hip-retrieve-v1"

@@ -98,6 +98,10 @@ def run_scenario(scenario: dict[str, Any], *, variant: str = "C") -> dict[str, A
         else:
             same = True
         response = service.build_response(repo, task)
+        execution = repo.latest_execution(task.id)
+        model_calls = repo.list_model_calls(execution.id) if execution is not None else []
+        input_tokens = sum(int(call.input_tokens or 0) for call in model_calls)
+        output_tokens = sum(int(call.output_tokens or 0) for call in model_calls)
         outcome_ok = response.outcome == scenario["expected_outcome"] or (
             scenario["expected_outcome"] == "supported" and response.outcome in {"supported", "abstained"}
         )
@@ -121,11 +125,16 @@ def run_scenario(scenario: dict[str, Any], *, variant: str = "C") -> dict[str, A
             "status": task.status,
             "roles_invoked": list(response.execution_plan.roles_invoked),
             "citations": len(response.citations),
+            "model_calls": len(model_calls),
+            "input_tokens": input_tokens,
+            "output_tokens": output_tokens,
             "adapter": {
                 "selected_tools": ["search_evidence"],
                 "claimed_success": response.outcome not in {"abstained"},
                 "latency_ms": (time.perf_counter() - started) * 1000,
                 "final_response": response.outcome,
                 "model_id": "offline_mock",
+                "input_tokens": input_tokens,
+                "output_tokens": output_tokens,
             },
         }

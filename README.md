@@ -18,7 +18,7 @@ These stay separate. EvidenceOps talks to HIP and CTKG over HTTP. It does not im
 
 | Repository | Role here |
 | --- | --- |
-| [healthcare-intel-platform](https://github.com/ai-xps/healthcare-intel-platform) | Citation retrieval via `POST /ask`. Generated answers are ignored. |
+| [healthcare-intel-platform](https://github.com/ai-xps/healthcare-intel-platform) | Citation retrieval via `POST /retrieve`, with `/ask` fallback. Generated answers are ignored. |
 | [clinical-term-kg](https://github.com/ai-xps/clinical-term-kg) | Terminology via `POST /normalise`. Candidates are never invented. |
 | [agent-reliability-benchmark](https://github.com/ai-xps/agent-reliability-benchmark) | Separate tool-use reliability harness. EvidenceOps owns `evals/`. |
 | [llm-inference-benchmark](https://github.com/ai-xps/llm-inference-benchmark) | Separate local inference measurements. Not an EvidenceOps scoreboard. |
@@ -27,7 +27,7 @@ These stay separate. EvidenceOps talks to HIP and CTKG over HTTP. It does not im
 
 EvidenceOps shows whether a claim about a fictional Northmere case is supported by cited teaching evidence, with policy, traces, and human review.
 
-Status on 24 December 2026: the fail-closed adapter increment is `4c40d79`. GitHub CI [run 51566206978](https://github.com/ai-xps/evidenceops/actions/runs/51566206978) succeeded on that commit. Later documentation reconciliation is on `main`. Mock-by-default remains the default. Genuine local Ollama native-model and isolated Hermes runs are recorded separately. Live HIP/CTKG adapters stay unused unless explicitly enabled. Live `/ask` and `/normalise` payloads are schema-checked and fail closed. Claim reviews retrieve with `claim_text`, because live HIP `/ask` abstains on the meta-review question. AWS work is prepare-only. This is not production-ready and not clinically validated.
+Status on 24 December 2026: mock-by-default remains the default. Live HIP prefers `POST /retrieve` and falls back to `/ask` only on 404. Live `/normalise` payloads are schema-checked and fail closed. Claim reviews retrieve with `claim_text`. Genuine local Ollama, MLX, and isolated Hermes runs are recorded separately. AWS work is prepare-only. This is not production-ready and not clinically validated.
 
 ## Capabilities and non-goals
 
@@ -230,7 +230,7 @@ curl -s http://127.0.0.1:8081/api/v1/tasks \
 
 | System | Role in EvidenceOps | Default |
 | --- | --- | --- |
-| HIP | Citation retrieval via `POST /ask`; generated answer ignored | mock |
+| HIP | Citation retrieval via `POST /retrieve`; `/ask` fallback; generated answer ignored | mock |
 | CTKG | Terminology via `POST /normalise`; no invented candidates | mock |
 | Local Snowstorm | Opt-in UK SNOMED CT lookup when `EVIDENCEOPS_TERMINOLOGY_MODE=snomed_uk` | opt-in |
 | Claim-support lab | Not imported; reference synthetic assessor used | local |

@@ -13,6 +13,7 @@ from evidenceops.domain.contracts import ToolExecutionResult
 from evidenceops.domain.policy import PolicyDecision
 from evidenceops.domain.roles import ROLE_TOOLS
 from evidenceops.integrations.base import AdapterError
+from evidenceops.observability.metrics import inc
 from evidenceops.persistence.repositories import Repository
 from evidenceops.tools.executor import ToolExecutor
 from evidenceops.tools.registry import FORBIDDEN_TOOLS, get_tool
@@ -56,6 +57,8 @@ class PolicyGateway:
         correlation_id = execution_id
 
         def deny(reason: str, status: str = "denied") -> ToolExecutionResult:
+            inc("policy_denials")
+            inc(f"policy_denials_{reason}")
             decision = PolicyDecision(
                 decision="deny",
                 reason=reason,
@@ -181,6 +184,7 @@ class PolicyGateway:
                 if retries >= spec.max_retries:
                     break
                 retries += 1
+        inc("tool_failures")
         if self.repository is not None:
             self.repository.save_tool_call(
                 execution_id=execution_id,

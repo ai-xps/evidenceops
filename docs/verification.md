@@ -58,4 +58,19 @@ Live HIP on `127.0.0.1:8000` and CTKG on `127.0.0.1:8001` were unreachable on 23
 | Terraform `fmt -check`, `init -backend=false`, `validate` | succeeded with `enable_paid_resources=false`; no apply |
 | 07 `evidenceops_http` run `ae3408587334` | 16/16 applicable, 21 unsupported; historical scoreboards unchanged |
 
-Skipped tests are not counted as passed. Licensed RF2 and the local ACS map stay outside this repository. E11/E21-E23 remain open.
+## 24 December 2026 retrieve, durability, and MLX increment
+
+| Command | Outcome |
+| --- | --- |
+| `uv run ruff check src tests scripts evals` | passed |
+| `uv run mypy src/evidenceops` | no issues in 75 files |
+| `EVIDENCEOPS_TEST_POSTGRES_URL=... uv run pytest -q` | 112 passed with Postgres and live HIP/CTKG |
+| `bash scripts/validate.sh` with Postgres URL | ruff, mypy, 112 passed, Postgres checkpointer 6 passed, README check, mock held-out 120/120, licence scan |
+| live HIP `POST /retrieve` with C-17 claim text | `retrieved`; ACS passage present; writer not called |
+| live HIP `POST /ask` with SYN-042 review question | abstained, `weak_support`, 0 citations |
+| live EvidenceOps C-17 with `claim_text` retrieval | `contradicted`; adapter route `retrieve` |
+| MLX `mlx_lm.server` on `127.0.0.1:8082` | short completion `OK`; usage recorded |
+| EvidenceOps MLX SYN-042 probe | genuine `mlx` calls; terminology `ok`; researcher and assessor failed closed; `human_review_required` |
+| 07 `evidenceops_http` run `10f905e0437d` | 21/21 applicable, 21 unsupported; historical scoreboards unchanged |
+
+Skipped tests are not counted as passed. Licensed RF2 and the local ACS map stay outside this repository. E11/E21-E23 remain open. The Ollama `native_model_demo.json` record was preserved.

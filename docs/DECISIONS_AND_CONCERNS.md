@@ -20,9 +20,9 @@ See [CONCERNS.md](CONCERNS.md). Ranked M0 issues:
 1. Prefer the simpler A route unless a later measured gain appears. Fair native A/B/C/D all scored 21/96.
 2. Restart-safe review is proven only with Postgres checkpoints; memory remains the process and CI default.
 3. Nous Hermes authentication is blocked; local Ollama is a different backend and model.
-4. MLX can infer locally but is not an EvidenceOps provider.
-5. Public CI on `4c40d79` proves the mock path only. It does not prove native-model quality, Hermes comparative quality, or cloud readiness.
-6. Live HIP still abstains on the published SYN-042 review question. Claim reviews retrieve with `claim_text`. Do not treat that as clinical retrieval quality.
+4. MLX is an explicit opt-in provider through `mlx_lm.server`. A missing server fails closed. The SYN-042 MLX probe is not a quality score.
+5. Public CI proves the mock path and the Postgres checkpointer durability job. It does not prove native-model quality, Hermes comparative quality, or cloud readiness.
+6. Live HIP `/ask` still abstains on the published SYN-042 review question. Claim reviews retrieve with `claim_text` through `/retrieve`. Do not treat that as clinical retrieval quality.
 
 ## Assumptions
 

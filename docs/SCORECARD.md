@@ -1,18 +1,18 @@
 # Implementation scorecard
 
-Filled 23 December 2026. Scores stay below 10 while production, clinical, and paid-provider gates remain closed.
+Filled 24 December 2026. Scores stay below 10 while production, clinical, and paid-provider gates remain closed.
 
 | Area | Score | Note |
 | --- | --- | --- |
 | Scope | 9/10 | Synthetic boundary and non-goals remain documented |
-| Architecture/orchestration | 8/10 | One graph; native and Hermes workers stay adapters |
-| Correctness | 7/10 | Mock C-17 contradicted; fair native A/B/C/D all scored 21/96 with no multi-agent gain |
-| Security | 8/10 | Gateway deny, 401/404 tenancy, Hermes MCP allowlist verified |
-| Durability | 7/10 | Postgres restart tests passed; memory remains the default checkpointer |
-| Test quality | 8/10 | 24 December 2026: 99 passed with Postgres; live HIP/CTKG 5 passed; Snowstorm fail-closed tests added. Historical totals remain labelled by date. |
-| Performance/cost | 7/10 | Local latency recorded; paid cost remains unknown/unspent; AWS prepare-only `$0` |
-| Operability | 8/10 | Health, redacted `/metrics`, traces, restore drill, operator loop on 8081, separate scoreboards |
-| Documentation | 8/10 | Honest mock / model / Hermes split |
-| Maintainability | 8/10 | Module tree, adapters, mypy clean |
+| Architecture/orchestration | 9/10 | One graph; live HIP prefers `POST /retrieve`; MLX is an explicit provider with no silent fallback |
+| Correctness | 8/10 | Mock C-17 `contradicted`; live C-17 with `claim_text` and `/retrieve` `contradicted`; fair native A/B/C/D still 21/96 |
+| Security | 9/10 | Gateway deny, 401/404 tenancy, retrieve-answer rejection, red-team matrix, redacted `/metrics` |
+| Durability | 9/10 | CI and `validate.sh` run the Postgres checkpointer path; memory remains the unit-test default |
+| Test quality | 9/10 | 24 December 2026: 112 passed with Postgres and live HIP/CTKG; retrieve, MLX fail-closed, and red-team cases added |
+| Performance/cost | 8/10 | Local latency recorded; MLX probe recorded tokens; historical fair 21/96 token totals remain unaggregated; paid cost `$0` unspent |
+| Operability | 9/10 | Health, redacted `/metrics` with policy-denial counters, traces, restore drill, operator loop on 8081 |
+| Documentation | 9/10 | Honest mock / model / Hermes / MLX split; retrieve contract documented |
+| Maintainability | 9/10 | Module tree, adapters, mypy clean |
 
-Hard gates still open: no production deploy, no clinical validation, Nous Hermes is not logged in, native `gemma3:4b` often escalates rather than matching gold labels, MLX is unwired, and durable review is not the process default. AWS remains prepare-only.
+Hard gates still open: no production deploy, no clinical validation, Nous Hermes is not logged in, native `gemma3:4b` often escalates rather than matching gold labels, the MLX SYN-042 probe escalated to human review, and memory remains the unit-test checkpointer. AWS remains prepare-only.

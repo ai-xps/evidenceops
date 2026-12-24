@@ -23,6 +23,7 @@ Unauthenticated requests return 401. An authenticated caller reading another ten
 | Privilege change by a model | No such tool exists |
 | Secret leakage | Logs redact token-like fields |
 | Malformed HIP/CTKG payload | Live adapters fail closed; missing citation provenance is not rewritten as `unknown` |
+| Retrieve payload with a generated answer | `map_hip_retrieve_response` fails closed |
 | Licensed SNOMED leakage | RF2, SCTID maps, and TRUD credentials stay outside the repository |
 | Silent SNOMED-to-CTKG fallback | `snomed_uk` abstains or fails closed; it does not rewrite to CTKG |
 

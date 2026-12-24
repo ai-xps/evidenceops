@@ -16,7 +16,7 @@ M0 used local Docker, local Postgres, local Ollama, and a local MLX probe. No Be
 | Orchestration | Local LangGraph | $0 AWS |
 | Default inference | Deterministic mock | $0 |
 | Optional native model | Local Ollama | $0 API; hardware/electricity excluded |
-| Optional MLX | Host MLX, not yet wired into EvidenceOps | $0 API; hardware/electricity excluded |
+| Optional MLX | `mlx_lm.server` on port 8082, opt-in EvidenceOps provider | $0 API; hardware/electricity excluded |
 | Hermes | Dedicated local worker on Ollama until Nous is re-authenticated | $0 API on the local path |
 | CI | GitHub Actions within included quotas | verify the account plan; not measured here |
 

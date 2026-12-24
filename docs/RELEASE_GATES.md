@@ -18,4 +18,4 @@ These gates apply to the local teaching system. Passing them is not a production
 | Scoreboards stay separate | RESULTS.md | mock, native, Hermes separated |
 | No 10/10 while hard gates open | SCORECARD.md | highest score 9 |
 
-Residual risks: fair native A/B/C/D all scored 21/96, Nous Hermes is not logged in, live HIP still abstains on the SYN-042 review question, no cloud deploy, not clinically validated.
+Residual risks: fair native A/B/C/D all scored 21/96, Nous Hermes is not logged in, live HIP `/ask` still abstains on the SYN-042 review question, the MLX SYN-042 probe escalated to human review, no cloud deploy, not clinically validated.

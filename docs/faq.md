@@ -4,10 +4,10 @@
 No.
 
 **Why ignore the HIP answer?**  
-HIP `/ask` generates text. EvidenceOps treats only citations as evidence.
+HIP `/ask` generates text. EvidenceOps prefers `/retrieve`, which does not call the writer. If `/ask` is used as a fallback, only citations are treated as evidence.
 
 **Why did live HIP return no citations for the SYN-042 review question?**  
-HIP `/ask` abstains with `weak_support` on that meta-review wording. Claim reviews therefore send `claim_text` as the retrieval query. The review question itself still returns no live citations. Mock fixtures do not depend on query wording.
+HIP `/ask` abstains with `weak_support` on that meta-review wording. Claim reviews therefore send `claim_text` as the retrieval query. Live `/retrieve` returns fused passages for the review wording; those passages are not a claim assessment. Mock fixtures do not depend on query wording.
 
 **Why does CTKG return no candidates?**  
 The live `/normalise` contract does not include them. Inventing candidates would fake certainty.

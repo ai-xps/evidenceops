@@ -34,17 +34,12 @@ def _require_live() -> tuple[HttpHipAdapter, HttpCtkgAdapter]:
     return hip, ctkg
 
 
-def test_live_hip_review_question_abstains_without_invented_citations() -> None:
+def test_live_hip_review_question_returns_retrieve_citations() -> None:
     hip, _ctkg = _require_live()
     items = hip.search(SYN042_REVIEW_QUESTION, "SYN-042", 5)
-    # Live HIP /ask abstains on the meta-review question (weak_support). Empty is fail-closed.
-    assert items == []
-
-
-def test_live_hip_claim_query_returns_versioned_citations_and_ignores_answer() -> None:
-    hip, _ctkg = _require_live()
-    items = hip.search(C17_CLAIM, "SYN-042", 5)
-    assert items, "live HIP should retrieve the synthetic ACS passage for the C-17 claim text"
+    # Live HIP POST /retrieve returns passages even when /ask would abstain on weak_support.
+    # Ranking still follows fusion, so this meta-review wording is not a claim-text query.
+    assert items, "live HIP /retrieve should return versioned passages for the SYN-042 review question"
     for item in items:
         assert item.source_id
         assert item.source_version
@@ -52,6 +47,23 @@ def test_live_hip_claim_query_returns_versioned_citations_and_ignores_answer() -
         assert item.excerpt
         assert item.provenance["adapter"] == "http_hip"
         assert item.provenance["hip_answer_ignored"] is True
+        assert item.provenance.get("hip_route") == "retrieve"
+
+
+def test_live_hip_claim_query_returns_versioned_citations_and_ignores_answer() -> None:
+    hip, _ctkg = _require_live()
+    items = hip.search(C17_CLAIM, "SYN-042", 5)
+    assert items, "live HIP should retrieve the synthetic ACS passage for the C-17 claim text"
+    assert any(item.source_id == "northmere-acs-chest-pain" for item in items)
+    assert any("not a descendant of acute coronary" in item.excerpt.lower() for item in items)
+    for item in items:
+        assert item.source_id
+        assert item.source_version
+        assert item.passage_id
+        assert item.excerpt
+        assert item.provenance["adapter"] == "http_hip"
+        assert item.provenance["hip_answer_ignored"] is True
+        assert item.provenance.get("hip_route") == "retrieve"
         assert item.source_id != "unknown"
         assert item.source_version != "unknown"
 

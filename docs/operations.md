@@ -2,7 +2,7 @@
 
 - Liveness: `GET /health/live`
 - Readiness: `GET /health/ready`
-- Metrics: `GET /metrics` — in-process counters only, tokens redacted, not a metrics backend
+- Metrics: `GET /metrics` — in-process counters only, tokens redacted, not a metrics backend. Policy denials and tool failures are counted.
 - Traces: `GET /api/v1/tasks/{task_id}/trace`
 - Operator API port: `8081`. Port `8080` is occupied on the authoring machine.
 - Default unit-test checkpointer: in-memory. Compose API uses Postgres checkpoints.
