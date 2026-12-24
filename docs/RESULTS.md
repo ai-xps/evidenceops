@@ -2,11 +2,11 @@
 
 Recorded 23 December 2026, with a 24 December 2026 adapter-contract addendum. These are not clinical results.
 
-Current published code baseline: `3c0eba6`. Historical mock, native-model and Hermes runs below keep their original conditions. A later fair comparison, if recorded, supersedes the four-case native table for orchestration ranking only.
+Current published code baseline: `4c40d79`. Historical mock, native-model and Hermes runs below keep their original conditions. A later fair comparison, if recorded, supersedes the four-case native table for orchestration ranking only.
 
 ## 24 December 2026 addendum
 
-Local re-run on `3c0eba6` plus fail-closed adapters and claim-text retrieval:
+Local re-run on `3c0eba6`, later published as `4c40d79`, with fail-closed adapters and claim-text retrieval:
 
 - Mock held-out: 120/120. Historical 23 December report remains in git history.
 - Live HIP/CTKG contract tests passed after the local services were started.

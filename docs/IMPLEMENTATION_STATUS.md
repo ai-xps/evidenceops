@@ -1,6 +1,6 @@
 # Implementation status
 
-Current reconciliation: 24 December 2026. Public `main` is `3c0eba62580f3652750c1bcf571dadeb70ededa9`. GitHub CI [run 51439077226](https://github.com/ai-xps/evidenceops/actions/runs/51439077226) and docs [run 51439077183](https://github.com/ai-xps/evidenceops/actions/runs/51439077183) succeeded on that commit. Local work after this audit is uncommitted.
+Current reconciliation: 24 December 2026. Public `main` is `4c40d7947264e253b8aa2da8085005b64d6ca302`. GitHub CI [run 51566206978](https://github.com/ai-xps/evidenceops/actions/runs/51566206978) and docs [run 51566207024](https://github.com/ai-xps/evidenceops/actions/runs/51566207024) succeeded on that commit.
 
 The 23 December notes below remain historical. They described `a5fd8f6` and are no longer the current published baseline.
 
@@ -15,7 +15,7 @@ Historical M0 notes that described a dirty tree ahead of `e587218` remain in [RE
 | E19 Hermes isolation | Partial | Genuine local `gpt-oss:20b` invocation recorded; Nous auth still `invalid_grant` |
 | E21 model benchmark | In progress | Fair native A/B/C/D all 21/96; null multi-agent gain; token totals not aggregated |
 | E22 release gates | In progress | Local mock/Postgres tests pass; live adapter contracts now fail closed; native quality remains separate |
-| E23 portfolio pack | In progress | Docs must match `3c0eba6` plus later verified local work |
+| E23 portfolio pack | In progress | Public docs now name `4c40d79`; native and Hermes gates remain separate |
 | M6 AWS | Not started | prepare-only; $0 spend |
 
 Public CI run [#3](https://github.com/ai-xps/evidenceops/actions/runs/51426659365) and docs run [#3](https://github.com/ai-xps/evidenceops/actions/runs/51426659186) succeeded on `a5fd8f6`. CI uses mocks. It does not execute native-model or Hermes benchmarks and does not deploy AWS.
@@ -37,7 +37,7 @@ After fairness and durability tests:
 
 Fair native report recorded: A/B/C/D all 21/96. Live HIP/CTKG health checks on ports 8000/8001 were blocked in this environment.
 
-24 December 2026 local verification after fail-closed adapters and claim-text retrieval, still uncommitted at the time of this note:
+24 December 2026 local verification after fail-closed adapters and claim-text retrieval, later published as `4c40d79`:
 
 - `uv run ruff check src tests scripts evals`: passed
 - `uv run mypy src/evidenceops`: 74 files, no issues

@@ -6,10 +6,10 @@ Read-only inspection first, then one P1 increment. This is not a production-read
 
 | Repo | Local path | Branch | HEAD | Dirty | CI | Local tests this session |
 | --- | --- | --- | --- | --- | --- | --- |
-| EvidenceOps | `06-PROJECTS/09-evidenceops` | `main` | `3c0eba6` | untracked historical native reports only, before this increment | PR CI present; nightly was absent | Ruff/mypy passed; 67 Postgres tests passed before the increment |
+| EvidenceOps | `06-PROJECTS/09-evidenceops` | `main` | `4c40d79` | clean after publication | CI [51566206978](https://github.com/ai-xps/evidenceops/actions/runs/51566206978) succeeded; nightly workflow is on `main` | 85 passed with Postgres and live HIP/CTKG |
 | Healthcare Intelligence Platform | `~/Documents/Projects/Learning/healthcare_intel_platform` | `govern-bounded-workflow` | `71d8cbc` | clean | `main` CI success on `0c7c541` | 64 passed on the checked-out branch |
 | Clinical Terminology KG | `~/Documents/Projects/Learning/clinical_term_KG` | `main` | `04096f9` | clean | CI success | 49 passed; projection wrote 35 concepts |
-| Agent Reliability Benchmark | `06-PROJECTS/07-agent-reliability-benchmark` | `main` | `fa718f8` | CI workflow added locally, not yet published | **no GitHub Actions runs** until that workflow is pushed | 19 passed; offline 20/20 |
+| Agent Reliability Benchmark | `06-PROJECTS/07-agent-reliability-benchmark` | `main` | `141621b` | clean after CI publication | CI [51566528526](https://github.com/ai-xps/agent-reliability-benchmark/actions/runs/51566528526) succeeded after cloning HIP and skipping absent Hermes | 19 passed locally; offline 20/20 |
 | LLM Inference Benchmark | `06-PROJECTS/08-llm-inference-benchmark` | `main` | `49e71f7` | **77 dirty paths of unpublished local work** | published CI success on `49e71f7` | dirty-tree unit tests 55 passed; not treated as published evidence |
 
 HIP local `main` is `0c6f39a`, behind `origin/main` `0c7c541`. The checked-out branch is the governed-workflow branch, not default `main`.
@@ -25,16 +25,16 @@ HIP local `main` is `0c6f39a`, behind `origin/main` `0c7c541`. The checked-out b
 
 ## P1 critical path after this audit
 
-1. Keep mock default and reconcile published SHA claims. Done locally in this increment; uncommitted.
+1. Keep mock default and reconcile published SHA claims. Published as `4c40d79`.
 2. Fail closed on live HIP/CTKG payloads. Implemented and tested locally.
 3. Live retrieval query: claim reviews now retrieve with `claim_text`. The SYN-042 review question still abstains on live HIP.
 4. Durable Postgres operator drills remain required; memory is still the process default.
-5. PR/nightly offline gates: nightly workflow added locally, not yet executed on GitHub.
+5. PR/nightly offline gates: nightly workflow is on public `main`. The first scheduled run has not happened yet.
 6. P2 EvidenceOps adapter and P3 hardware publication stay behind P1. Do not overwrite the dirty inference tree.
 
 ## Pushbacks
 
-- Commit and push follow this local verification. Do not treat unpublished work as public `main`.
+- EvidenceOps `4c40d79` and the ARB CI follow-up were pushed to public `main`.
 - No paid model call, GPU rental, Terraform apply, or cloud deploy.
 - P3 unpublished Colab notes were inspected only.
 - Hermes Nous Portal remains unauthenticated: `No access token found for Nous Portal login.`
