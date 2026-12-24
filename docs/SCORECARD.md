@@ -9,9 +9,9 @@ Filled 23 December 2026. Scores stay below 10 while production, clinical, and pa
 | Correctness | 7/10 | Mock C-17 contradicted; fair native A/B/C/D all scored 21/96 with no multi-agent gain |
 | Security | 8/10 | Gateway deny, 401/404 tenancy, Hermes MCP allowlist verified |
 | Durability | 7/10 | Postgres restart tests passed; memory remains the default checkpointer |
-| Test quality | 8/10 | 24 December 2026: fail-closed adapter contracts and live C-17 retrieval added; 85 passed with Postgres and live HIP/CTKG. Historical 67-pass Postgres total remains the 23 December baseline. |
-| Performance/cost | 7/10 | Local latency recorded; paid cost remains unknown/unspent |
-| Operability | 8/10 | Health, traces, restore drill, separate scoreboards |
+| Test quality | 8/10 | 24 December 2026: 99 passed with Postgres; live HIP/CTKG 5 passed; Snowstorm fail-closed tests added. Historical totals remain labelled by date. |
+| Performance/cost | 7/10 | Local latency recorded; paid cost remains unknown/unspent; AWS prepare-only `$0` |
+| Operability | 8/10 | Health, redacted `/metrics`, traces, restore drill, operator loop on 8081, separate scoreboards |
 | Documentation | 8/10 | Honest mock / model / Hermes split |
 | Maintainability | 8/10 | Module tree, adapters, mypy clean |
 

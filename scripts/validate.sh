@@ -10,3 +10,4 @@ uv run pytest -q
 uv run python scripts/check_readme.py
 uv run python evals/generate_scenarios.py
 uv run python evals/run_heldout.py
+uv run python scripts/licence_scan.py

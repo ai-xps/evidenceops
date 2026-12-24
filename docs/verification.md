@@ -28,7 +28,8 @@ Live HIP on `127.0.0.1:8000` and CTKG on `127.0.0.1:8001` were unreachable on 23
 | Command | Outcome |
 | --- | --- |
 | `uv run ruff check src tests scripts evals` | passed |
-| `uv run mypy src/evidenceops` | no issues in 74 files |
+| `uv run mypy src/evidenceops` | no issues in 75 files |
+| `bash scripts/validate.sh` | ruff passed; mypy 75 files; 86 passed and 4 skipped without Postgres URL; README check passed; mock held-out 120/120 |
 | `EVIDENCEOPS_TEST_POSTGRES_URL=... uv run pytest -q` | 85 passed with Postgres and live HIP/CTKG available; without Postgres URL, 81 passed and 4 skipped |
 | `uv run python scripts/demo.py` | C-17 `contradicted` |
 | `uv run pytest -q tests/integration/test_live_hip_ctkg.py tests/integration/test_live_c17_review.py` | passed after HIP `:8000` and CTKG `:8001` were started |
@@ -36,5 +37,25 @@ Live HIP on `127.0.0.1:8000` and CTKG on `127.0.0.1:8001` were unreachable on 23
 | live HIP `/ask` with C-17 claim text | answered, citation `northmere-acs-chest-pain` version `1` |
 | live EvidenceOps C-17 with `claim_text` retrieval | `contradicted`, citation `northmere-acs-chest-pain` version `1` |
 | live CTKG `/normalise` `chest pain` | matched `CTKG-ACS-0010`, release `synthetic-acs-2026.12.1` |
+| local Snowstorm UK RF2 load | International `20260801` on `MAIN`; UK Edition, Clinical content, and Clinical Refsets on `MAIN/SNOMEDCT-UK` |
+| `snomed_uk` adapter `chest pain` | matched on `http://snomed.info/sct`, release `SNOMEDCT-UK/20261118`, candidates `[]` |
+| `snomed_uk` unknown surface | abstained `unknown_span`, candidates `[]` |
+| CQ03-equivalent ECL on loaded UK release | chest pain is not a descendant of ACS; ACS descendant total is 1, so STEMI/NSTEMI/unstable angina are not under ACS on this release |
+| default CTKG after SNOMED load | still `CTKG-ACS-0010` |
+| restore drill | host `pg_dump` restored 17 tables |
+| Terraform `fmt -check`, `init -backend=false`, `validate` | succeeded; no apply |
 
-Skipped tests are not counted as passed.
+## 24 December 2026 production-led upgrade
+
+| Command | Outcome |
+| --- | --- |
+| preflight HIP/CTKG/Snowstorm | health 200; Snowstorm `UP`; public RF2 filename scan clean |
+| `bash scripts/validate.sh` | ruff passed; mypy 75 files; 95 passed and 4 skipped without Postgres URL; README check passed; mock held-out 120/120; licence scan passed |
+| `EVIDENCEOPS_TEST_POSTGRES_URL=... uv run pytest -q` | 99 passed |
+| live HIP/CTKG tests | 5 passed |
+| `bash scripts/run_local_loop.sh` | C-17 `contradicted`, CTKG `CTKG-ACS-0010`, C-19 `insufficient_evidence`, review resume, restore 17 tables, `snomed_uk` chest pain matched on `SNOMEDCT-UK/20261118` with candidates `[]`, unknown span and unmatched key abstained, CTKG reconfirmed |
+| `/health/ready` and `/metrics` | CTKG ready; metrics redacted |
+| Terraform `fmt -check`, `init -backend=false`, `validate` | succeeded with `enable_paid_resources=false`; no apply |
+| 07 `evidenceops_http` run `ae3408587334` | 16/16 applicable, 21 unsupported; historical scoreboards unchanged |
+
+Skipped tests are not counted as passed. Licensed RF2 and the local ACS map stay outside this repository. E11/E21-E23 remain open.

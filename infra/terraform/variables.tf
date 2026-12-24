@@ -15,3 +15,15 @@ variable "aws_region" {
   description = "Intended region. No resources are created until an authorised apply."
   default     = "eu-west-2"
 }
+
+variable "enable_paid_resources" {
+  type        = bool
+  description = "Must stay false. True would sketch paid staging resources and still requires a separate apply approval."
+  default     = false
+}
+
+variable "terminology_mode" {
+  type        = string
+  description = "AWS staging, if later approved, still defaults to synthetic CTKG."
+  default     = "ctkg"
+}

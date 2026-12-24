@@ -11,6 +11,7 @@ from evidenceops.integrations.ctkg import HttpCtkgAdapter, MockCtkgAdapter
 from evidenceops.integrations.hermes_assessor import HermesClaimAssessor
 from evidenceops.integrations.hip import HttpHipAdapter, MockHipAdapter
 from evidenceops.integrations.model_assessor import ModelClaimAssessor
+from evidenceops.integrations.snowstorm import HttpSnowstormAdapter
 from evidenceops.models.factory import build_provider
 from evidenceops.models.provider import ModelProvider
 from evidenceops.persistence.repositories import Repository
@@ -36,7 +37,10 @@ def build_runtime(settings: Settings | None = None, *, hip_unavailable: bool = F
     settings = settings or get_settings()
     if settings.evidenceops_integration_mode == "live":
         hip: object = HttpHipAdapter(settings)
-        ctkg: object = HttpCtkgAdapter(settings)
+        if settings.evidenceops_terminology_mode == "snomed_uk":
+            ctkg: object = HttpSnowstormAdapter(settings)
+        else:
+            ctkg = HttpCtkgAdapter(settings)
     else:
         hip = MockHipAdapter(unavailable=hip_unavailable)
         ctkg = MockCtkgAdapter()

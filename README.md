@@ -65,10 +65,18 @@ Durable human-review restart requires Compose Postgres checkpoints:
 ```bash
 docker compose up -d postgres
 uv run alembic upgrade head
-EVIDENCEOPS_CHECKPOINTER=postgres uv run uvicorn evidenceops.api.app:create_app --factory --port 8080
+EVIDENCEOPS_CHECKPOINTER=postgres uv run uvicorn evidenceops.api.app:create_app --factory --port 8081
 ```
 
-`docker compose up` for the API service already sets `EVIDENCEOPS_CHECKPOINTER=postgres`. Memory checkpoints used by unit tests are not restart-safe.
+Port `8080` is often occupied locally. The operator API uses `8081`. `docker compose up` for the API service already sets `EVIDENCEOPS_CHECKPOINTER=postgres` and publishes host port `8081`. Memory checkpoints used by unit tests are not restart-safe.
+
+The live production-style loop is:
+
+```bash
+bash scripts/run_local_loop.sh
+```
+
+That loop uses Compose Postgres, live HIP/CTKG, default CTKG terminology, then an opt-in `snomed_uk` pass when local Snowstorm is healthy. Claim reviews retrieve with `claim_text`. See [docs/SNOMED_UK.md](docs/SNOMED_UK.md).
 
 ## Architecture
 
@@ -211,7 +219,7 @@ Details: [docs/orchestration.md](docs/orchestration.md).
 Submit with:
 
 ```bash
-curl -s http://127.0.0.1:8080/api/v1/tasks \
+curl -s http://127.0.0.1:8081/api/v1/tasks \
   -H "Authorization: Bearer local-analyst-token" \
   -H "Idempotency-Key: demo-c17" \
   -H "Content-Type: application/json" \
@@ -224,6 +232,7 @@ curl -s http://127.0.0.1:8080/api/v1/tasks \
 | --- | --- | --- |
 | HIP | Citation retrieval via `POST /ask`; generated answer ignored | mock |
 | CTKG | Terminology via `POST /normalise`; no invented candidates | mock |
+| Local Snowstorm | Opt-in UK SNOMED CT lookup when `EVIDENCEOPS_TERMINOLOGY_MODE=snomed_uk` | opt-in |
 | Claim-support lab | Not imported; reference synthetic assessor used | local |
 | Native model | Provider-neutral structured role workers | opt-in `native_model` |
 | Hermes | Isolated role-worker with allowlisted MCP tools | opt-in `hermes` |
@@ -280,11 +289,11 @@ Unauthenticated requests return 401. Cross-tenant task reads return `404 {"detai
 
 ## Operations
 
-Health: `GET /health/live` and `GET /health/ready`. Trace: `GET /api/v1/tasks/{task_id}/trace`. See [docs/operations.md](docs/operations.md).
+Health: `GET /health/live` and `GET /health/ready`. Metrics: `GET /metrics`. Trace: `GET /api/v1/tasks/{task_id}/trace`. See [docs/operations.md](docs/operations.md).
 
 ## AWS and Terraform
 
-`infra/terraform` is prepare-only. CI runs `fmt` and `validate`. This repository does not apply or deploy.
+`infra/terraform` is prepare-only for `eu-west-2`. CI runs `fmt` and `validate`. This repository does not apply or deploy. See [docs/AWS_STAGING.md](docs/AWS_STAGING.md).
 
 ## Limitations and FAQ
 
@@ -295,6 +304,8 @@ Read [docs/limitations.md](docs/limitations.md) and [docs/faq.md](docs/faq.md) b
 - [docs/PROJECT.md](docs/PROJECT.md) — aim and objectives
 - [docs/PORTFOLIO_REVIEW.md](docs/PORTFOLIO_REVIEW.md) — short public walkthrough
 - [docs/SETUP.md](docs/SETUP.md) — install and Compose
+- [docs/SNOMED_UK.md](docs/SNOMED_UK.md) — featured opt-in licensed UK SNOMED CT path
+- [docs/AWS_STAGING.md](docs/AWS_STAGING.md) — `eu-west-2` prepare-only staging sketch
 - [docs/READINESS_AUDIT.md](docs/READINESS_AUDIT.md) — E0 audit
 - [docs/PORTFOLIO_READINESS_AUDIT.md](docs/PORTFOLIO_READINESS_AUDIT.md) — 24 December 2026 portfolio matrix
 - [docs/CONCERNS.md](docs/CONCERNS.md) — concerns register

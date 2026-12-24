@@ -17,6 +17,7 @@ class Settings(BaseSettings):
     evidenceops_env: Literal["local", "staging"] = "local"
     evidenceops_auth_mode: Literal["local"] = "local"
     evidenceops_integration_mode: Literal["mock", "live"] = "mock"
+    evidenceops_terminology_mode: Literal["ctkg", "snomed_uk"] = "ctkg"
     evidenceops_database_url: str = (
         "postgresql+psycopg://evidenceops:evidenceops@localhost:5433/evidenceops"
     )
@@ -42,6 +43,12 @@ class Settings(BaseSettings):
     hermes_max_iterations: int = Field(default=6, ge=1, le=12)
     hip_base_url: str = "http://127.0.0.1:8000"
     ctkg_base_url: str = "http://127.0.0.1:8001"
+    snowstorm_base_url: str = "http://127.0.0.1:8088"
+    snowstorm_branch: str = "MAIN/SNOMEDCT-UK"
+    snowstorm_edition: str = "SNOMEDCT-UK"
+    snowstorm_fhir_version: str = ""
+    evidenceops_snomed_map_path: str = ""
+    evidenceops_snomed_release_path: str = ""
     hip_api_key: str = ""
     ctkg_api_key: str = ""
     evidenceops_local_analyst_token: str = "local-analyst-token"

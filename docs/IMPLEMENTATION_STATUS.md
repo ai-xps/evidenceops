@@ -14,9 +14,9 @@ Historical M0 notes that described a dirty tree ahead of `e587218` remain in [RE
 | E18 native model runtime | Partial | Genuine Ollama `gemma3:4b` calls recorded; MLX unwired; default remains mock |
 | E19 Hermes isolation | Partial | Genuine local `gpt-oss:20b` invocation recorded; Nous auth still `invalid_grant` |
 | E21 model benchmark | In progress | Fair native A/B/C/D all 21/96; null multi-agent gain; token totals not aggregated |
-| E22 release gates | In progress | Local mock/Postgres tests pass; live adapter contracts now fail closed; native quality remains separate |
-| E23 portfolio pack | In progress | Public docs now name `4c40d79`; native and Hermes gates remain separate |
-| M6 AWS | Not started | prepare-only; $0 spend |
+| E22 release gates | In progress | Local mock/Postgres tests pass; live adapter contracts fail closed; Snowstorm fail-closed cases added; native quality remains separate |
+| E23 portfolio pack | In progress | Operator loop, SNOMED walkthrough, and AWS prepare notes exist locally; native and Hermes gates remain separate |
+| M6 AWS | Prepare-only validated | `eu-west-2` sketch with `enable_paid_resources=false`; `terraform fmt -check`, `init -backend=false`, and `validate` succeeded on 24 December 2026; no apply; $0 spend |
 
 Public CI run [#3](https://github.com/ai-xps/evidenceops/actions/runs/51426659365) and docs run [#3](https://github.com/ai-xps/evidenceops/actions/runs/51426659186) succeeded on `a5fd8f6`. CI uses mocks. It does not execute native-model or Hermes benchmarks and does not deploy AWS.
 
@@ -49,5 +49,13 @@ Fair native report recorded: A/B/C/D all 21/96. Live HIP/CTKG health checks on p
 - Live HIP `/ask` on the C-17 claim text returned a versioned `northmere-acs-chest-pain` citation
 - Live EvidenceOps C-17, retrieving with `claim_text`, returned `contradicted` with that citation
 - Live CTKG `/normalise` matched `CTKG-ACS-0010` on `synthetic-acs-2026.12.1`
+
+24 December 2026 production-led local evidence:
+
+- Operator loop on `127.0.0.1:8081` with Compose Postgres and live HIP/CTKG
+- Default CTKG `CTKG-ACS-0010`; opt-in `snomed_uk` chest pain matched on `SNOMEDCT-UK/20261118`; CTKG reconfirmed afterwards
+- `/metrics` redacted; restore recovered 17 tables
+- Pytest 99 passed with Postgres URL
+- AWS remains prepare-only
 
 Remaining E21–E23 gates stay open: native quality, Hermes Nous auth, and portfolio publication. Live C-17 is a local teaching retrieval check, not a clinical result.

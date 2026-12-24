@@ -9,6 +9,10 @@ These gates apply to the local teaching system. Passing them is not a production
 | Mock default stays provider-free | pytest default suite | passed |
 | Durable review resume | Postgres restart tests for variants A and C | passed when Postgres URL is set |
 | Restore drill | `scripts/restore_drill.py` | dump restored into `evidenceops_restore` |
+| Forged HIP provenance fails closed | `tests/security/test_e22_gaps.py` | empty source or version is malformed |
+| Reviewer impersonation denied | `tests/security/test_e22_gaps.py` | analyst decision returns 403 |
+| Crash after review decision then resume | `tests/integration/test_postgres_review_restart.py` | pending resume recovers after decision without resume |
+| Snowstorm fail-closed | `tests/unit/test_snowstorm_adapter.py` and `tests/security/test_e22_gaps.py` | missing map/release, unknown span, Snowstorm down; no CTKG fallback |
 | Native-model pass requires real calls | `evals/reports/native_model_demo.json` | recorded for Ollama `gemma3:4b` |
 | Hermes pass requires real invocation | `evals/reports/hermes_agent_demo.json` and e2e report | recorded for local `gpt-oss:20b` |
 | Scoreboards stay separate | RESULTS.md | mock, native, Hermes separated |

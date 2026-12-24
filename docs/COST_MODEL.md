@@ -22,7 +22,7 @@ M0 used local Docker, local Postgres, local Ollama, and a local MLX probe. No Be
 
 ## AWS, deferred
 
-AWS remains prepare-only. Terraform must not be applied without explicit approval.
+AWS remains prepare-only in `eu-west-2`. Terraform must not be applied without explicit approval. See [AWS_STAGING.md](AWS_STAGING.md). Current spend is `$0`. Licensed SNOMED CT is not part of the AWS sketch.
 
 Public AWS Free Tier advertising of up to $200 credits does not make Bedrock or all services free. This account's eligibility was not inspected because the AWS CLI is absent.
 
