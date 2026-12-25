@@ -33,3 +33,15 @@ variable "container_image" {
   description = "ECR image URI used only after an approved apply. Placeholder keeps validate working."
   default     = "public.ecr.aws/docker/library/python:3.12-slim"
 }
+
+variable "github_org" {
+  type        = string
+  description = "GitHub organisation allowed to assume the later OIDC plan role."
+  default     = "ai-xps"
+}
+
+variable "github_repo" {
+  type        = string
+  description = "GitHub repository allowed to assume the later OIDC plan role."
+  default     = "evidenceops"
+}

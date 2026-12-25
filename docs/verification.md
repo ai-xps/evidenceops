@@ -73,4 +73,15 @@ Live HIP on `127.0.0.1:8000` and CTKG on `127.0.0.1:8001` were unreachable on 23
 | EvidenceOps MLX SYN-042 probe | genuine `mlx` calls; terminology `ok`; researcher and assessor failed closed; `human_review_required` |
 | 07 `evidenceops_http` run `10f905e0437d` | 21/21 applicable, 21 unsupported; historical scoreboards unchanged |
 
+## 25 December 2026
+
+| Command | Outcome |
+| --- | --- |
+| `bash scripts/validate.sh` | ruff passed; mypy 76 files; 106 passed, 10 skipped without Postgres URL; README check passed; mock held-out 120/120; licence scan passed |
+| `EVIDENCEOPS_TEST_POSTGRES_URL=... uv run pytest -q` | 111 passed, 5 skipped |
+| Postgres durability path | 6 passed |
+| `uv run python scripts/demo.py` | C-17 `contradicted` |
+| `uv run pytest tests/security tests/property tests/contract/test_live_adapter_contracts.py tests/unit/test_http_controls.py -q` | 39 passed |
+| Terraform `fmt -check`, `init -backend=false`, `validate` | succeeded with `enable_paid_resources=false`; OIDC resources remain count 0; no apply |
+
 Skipped tests are not counted as passed. Licensed RF2 and the local ACS map stay outside this repository. E11/E21-E23 remain open. The Ollama `native_model_demo.json` record was preserved.

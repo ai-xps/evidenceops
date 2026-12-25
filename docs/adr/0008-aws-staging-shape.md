@@ -16,7 +16,7 @@ The capability-uplift plan asks for one coherent EvidenceOps path on AWS in `eu-
 - Networking uses private subnets plus VPC endpoints for ECR, CloudWatch Logs, Secrets Manager, and S3. A NAT Gateway is rejected for this teaching staging shape because its hourly charge is larger than the idle API.
 - Secrets stay in Secrets Manager. Licensed SNOMED RF2 is not uploaded.
 - Terraform stays `enable_paid_resources=false`. CI validates only. The release workflow never applies.
-- GitHub OIDC is the intended later identity. Long-lived AWS keys are not added to the repository.
+- GitHub OIDC is sketched in `infra/terraform/oidc.tf` behind `enable_paid_resources=false`. The later role is plan/read only. Long-lived AWS keys are not added to the repository. Apply still requires a separate approval.
 
 ## Consequences
 

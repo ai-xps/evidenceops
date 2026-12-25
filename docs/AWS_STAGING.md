@@ -16,6 +16,7 @@ This page is the `eu-west-2` prepare track. Local Compose, HIP, CTKG, and opt-in
 | Secrets | Secrets Manager and KMS | gated, count 0 |
 | Logs | CloudWatch log group | gated, count 0 |
 | IAM | least-privilege task and execution roles | gated, count 0 |
+| GitHub OIDC | plan role, no long-lived access keys | gated, count 0 |
 | Terminology | synthetic CTKG default | local only |
 | SNOMED CT | not hosted | local Snowstorm only |
 

@@ -288,7 +288,7 @@ Recorded results: [docs/RESULTS.md](docs/RESULTS.md). Mock, native-model, and He
 
 ## Security
 
-Unauthenticated requests return 401. Cross-tenant task reads return `404 {"detail":"task not found"}`. Injection text is stored as data. See [docs/security.md](docs/security.md).
+Unauthenticated requests return 401. Cross-tenant task reads return `404 {"detail":"task not found"}`. Injection text is stored as data. See [docs/security.md](docs/security.md) and the [threat-to-test matrix](docs/THREAT_TEST_MATRIX.md).
 
 ## Operations
 
@@ -310,6 +310,7 @@ Read [docs/limitations.md](docs/limitations.md) and [docs/faq.md](docs/faq.md) b
 - [docs/SNOMED_UK.md](docs/SNOMED_UK.md) — featured opt-in licensed UK SNOMED CT path
 - [docs/AWS_STAGING.md](docs/AWS_STAGING.md) — `eu-west-2` prepare-only staging sketch
 - [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md) — prepare-only AWS trust boundaries
+- [docs/THREAT_TEST_MATRIX.md](docs/THREAT_TEST_MATRIX.md) — OWASP-themed controls mapped to tests
 - [docs/CAPABILITY_GATES.md](docs/CAPABILITY_GATES.md) — AWS 7.5 and operations 6.5 remain until evidence exists
 - [docs/RUNBOOK.md](docs/RUNBOOK.md) — local start, restore, and rollback
 - [docs/READINESS_AUDIT.md](docs/READINESS_AUDIT.md) — E0 audit

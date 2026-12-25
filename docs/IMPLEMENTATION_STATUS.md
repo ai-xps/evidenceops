@@ -1,6 +1,6 @@
 # Implementation status
 
-Current reconciliation: 24 December 2026. The fail-closed adapter increment is `4c40d7947264e253b8aa2da8085005b64d6ca302`. GitHub CI [run 51566206978](https://github.com/ai-xps/evidenceops/actions/runs/51566206978) and docs [run 51566207024](https://github.com/ai-xps/evidenceops/actions/runs/51566207024) succeeded on that commit. Documentation reconciliation after that increment is published on `main`.
+Current reconciliation: 25 December 2026. Public `main` before this increment was `417924d` (portfolio capability-map README link). GitHub CI [run 51817295283](https://github.com/ai-xps/evidenceops/actions/runs/51817295283) and docs [run 51817295368](https://github.com/ai-xps/evidenceops/actions/runs/51817295368) succeeded on that commit. Nightly [run 51754482640](https://github.com/ai-xps/evidenceops/actions/runs/51754482640) also succeeded.
 
 The 23 December notes below remain historical. They described `a5fd8f6` and are no longer the current published baseline.
 
@@ -77,6 +77,16 @@ Fair native report recorded: A/B/C/D all 21/96. Live HIP/CTKG health checks on p
 - Terraform topology expanded behind `enable_paid_resources=false`; `fmt`, `init -backend=false`, and `validate` succeeded
 - Release workflow is plan-gated and never applies
 - AWS CLI absent. No apply. `$0` spend
+- AWS/cloud remains 7.5/10. Production operations remains 6.5/10
+
+25 December 2026 portfolio-pass local evidence:
+
+- `bash scripts/validate.sh`: ruff passed; mypy 76 files; 106 passed, 10 skipped without Postgres URL; README check passed; mock held-out 120/120; licence scan passed
+- Postgres URL set: 111 passed, 5 skipped; durability path 6 passed
+- Mock demo: C-17 `contradicted`
+- Security/property/contract/HTTP slice: 39 passed
+- Threat-to-test matrix published at `docs/THREAT_TEST_MATRIX.md`
+- Terraform `fmt`, `init -backend=false`, and `validate` succeeded with GitHub OIDC sketched behind `enable_paid_resources=false`. No apply. `$0` spend
 - AWS/cloud remains 7.5/10. Production operations remains 6.5/10
 
 Remaining E21–E23 gates stay open: native quality, Hermes Nous auth, and portfolio publication. Live C-17 is a local teaching retrieval check, not a clinical result. AWS 8.5 and operations 8.5 stay blocked until approved deployment evidence exists.
