@@ -1,5 +1,8 @@
 # AI-XPS EvidenceOps
 
+
+Portfolio context: see the [AI-XPS Portfolio Capability Map](https://github.com/ai-xps/ai-engineering-bridge/blob/main/PORTFOLIO_CAPABILITY_MAP.md) for this repository's role, related engineering capabilities, reviewer evidence and current claim boundaries.
+
 [![CI](https://github.com/ai-xps/evidenceops/actions/workflows/ci.yml/badge.svg)](https://github.com/ai-xps/evidenceops/actions/workflows/ci.yml)
 [![Docs](https://github.com/ai-xps/evidenceops/actions/workflows/docs.yml/badge.svg)](https://github.com/ai-xps/evidenceops/actions/workflows/docs.yml)
 [![Nightly](https://github.com/ai-xps/evidenceops/actions/workflows/nightly.yml/badge.svg)](https://github.com/ai-xps/evidenceops/actions/workflows/nightly.yml)
