@@ -11,7 +11,9 @@ These gates apply to the local teaching system. Passing them is not a production
 | Restore drill | `scripts/restore_drill.py` | dump restored into `evidenceops_restore` |
 | Forged HIP provenance fails closed | `tests/security/test_e22_gaps.py` | empty source or version is malformed |
 | Reviewer impersonation denied | `tests/security/test_e22_gaps.py` | analyst decision returns 403 |
-| Crash after review decision then resume | `tests/integration/test_postgres_review_restart.py` | pending resume recovers after decision without resume |
+| Crash after review decision then resume | `tests/integration/test_postgres_review_restart.py` and `tests/integration/test_postgres_review_recovery.py` | decision survives a resume crash; pending resume recovers |
+| Concurrent conflicting decisions | `tests/integration/test_postgres_concurrent_review.py` | one stored decision; loser returns 409 |
+| Unknown-tool deny mutation | `tests/security/test_mutation_controls.py` | removing the deny control makes the safety assertion fail |
 | Snowstorm fail-closed | `tests/unit/test_snowstorm_adapter.py` and `tests/security/test_e22_gaps.py` | missing map/release, unknown span, Snowstorm down; no CTKG fallback |
 | Native-model pass requires real calls | `evals/reports/native_model_demo.json` | recorded for Ollama `gemma3:4b` |
 | Hermes pass requires real invocation | `evals/reports/hermes_agent_demo.json` and e2e report | recorded for local `gpt-oss:20b` |

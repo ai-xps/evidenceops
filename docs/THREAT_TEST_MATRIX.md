@@ -24,6 +24,10 @@ Each row names a control already in code and the test that asserts the protected
 | T16 | Durable review restart | Postgres checkpointer survives a new process | `tests/integration/test_postgres_review_restart.py` | Postgres |
 | T17 | HTTP abuse controls | Correlation ID, body size, rate limit | `tests/unit/test_http_controls.py` | offline |
 | T18 | Live adapter contracts | HIP/CTKG payloads schema-checked | `tests/contract/test_live_adapter_contracts.py` | offline fixtures |
+| T19 | Concurrent reviewer conflict | Unique decision constraint; loser returns 409 | `tests/integration/test_postgres_concurrent_review.py` | Postgres |
+| T20 | Resume crash after decision | Decision commits before resume; pending resume recovers | `tests/integration/test_postgres_review_recovery.py` | Postgres |
+| T21 | Request more information | Information request is not approval | `tests/integration/test_postgres_review_recovery.py` | Postgres |
+| T22 | Deny-control mutation | Removing the unknown-tool deny makes the safety assertion fail | `tests/security/test_mutation_controls.py` | offline |
 
 ## Not claimed
 
