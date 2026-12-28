@@ -103,4 +103,4 @@ Skipped tests are not counted as passed. Licensed RF2 and the local ACS map stay
 | live HIP/CTKG plus adapter contracts | 17 passed |
 | `uv run python scripts/demo.py` | C-17 `contradicted` |
 
-Public `main` remains `0f9f40b`. The concurrent-review increment, partition-query 422 fix, resume-durability commit, recovery tests, and mutation test are local and unpublished. AWS remains prepare-only.
+The concurrent-review increment, partition-query 422 fix, resume-durability commit, recovery tests, and mutation test are on pull request [#1](https://github.com/ai-xps/evidenceops/pull/1). The previous public `main` baseline was `0f9f40b`. AWS remains prepare-only.
