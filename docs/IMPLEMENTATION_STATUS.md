@@ -1,6 +1,6 @@
 # Implementation status
 
-Current reconciliation: 28 December 2026. The previous public `main` baseline was `0f9f40b`. The durability increment is on pull request [#1](https://github.com/ai-xps/evidenceops/pull/1). The 25 December notes below remain the last published portfolio-pass baseline. GitHub CI [run 51817295283](https://github.com/ai-xps/evidenceops/actions/runs/51817295283) and docs [run 51817295368](https://github.com/ai-xps/evidenceops/actions/runs/51817295368) succeeded on `417924d`. Nightly [run 51754482640](https://github.com/ai-xps/evidenceops/actions/runs/51754482640) also succeeded.
+Current reconciliation: 28 December 2026. Public `main` is `9a6917e` after merge of pull request [#1](https://github.com/ai-xps/evidenceops/pull/1). The 25 December notes below remain the last published portfolio-pass baseline. GitHub CI [run 51817295283](https://github.com/ai-xps/evidenceops/actions/runs/51817295283) and docs [run 51817295368](https://github.com/ai-xps/evidenceops/actions/runs/51817295368) succeeded on `417924d`. Nightly [run 51754482640](https://github.com/ai-xps/evidenceops/actions/runs/51754482640) also succeeded.
 
 The 23 December notes below remain historical. They described `a5fd8f6` and are no longer the current published baseline.
 
@@ -91,7 +91,7 @@ Fair native report recorded: A/B/C/D all 21/96. Live HIP/CTKG health checks on p
 
 Remaining E21–E23 gates stay open: native quality, Hermes Nous auth, and portfolio publication. Live C-17 is a local teaching retrieval check, not a clinical result. AWS 8.5 and operations 8.5 stay blocked until approved deployment evidence exists.
 
-28 December 2026 reviewer-evidence increment, pull request #1:
+28 December 2026 reviewer-evidence increment, merged as `9a6917e`:
 
 - Rechecked public `main` `0f9f40b`. `bash scripts/validate.sh` passed. Mock demo remained C-17 `contradicted`. Held-out mock remained 120/120.
 - Added a concurrent reviewer test. Two conflicting decisions keep one `review_decisions` row; the losing request returns 409.
@@ -100,4 +100,4 @@ Remaining E21–E23 gates stay open: native quality, Hermes Nous auth, and portf
 - Later the same day Docker was available. Compose Postgres on port 5433 accepted `alembic upgrade head`. `EVIDENCEOPS_TEST_POSTGRES_URL=... uv run pytest -q` recorded 112 passed and 5 skipped. Concurrent-review plus review-lifecycle tests: 8 passed. Live HIP/CTKG tests were not re-run in that Postgres pass.
 - Later still on 28 December 2026, HIP `:8000` and CTKG `:8001` were restarted. Live HIP/CTKG tests recorded 5 passed. Postgres concurrent conflicting decisions kept one row. `bash scripts/validate.sh` with the Postgres URL recorded ruff passed, mypy 76 files, 119 passed, durability 7 passed, README check, held-out 120/120, and licence scan. Empty or oversized `partition_queries` now return 422 after the validation handler encodes Pydantic `ValueError` context.
 - Later the same day the reviewer decision was committed before graph resume. A synthetic resume crash kept the stored decision and `resume_status=pending`; `reconcile_pending_resumes` then completed the task. `request_more_information` survived a new process and stayed `awaiting_information`. The mutation test now disables the real unknown-tool deny path rather than replacing `invoke`. `bash scripts/validate.sh` with Postgres recorded ruff passed, mypy 76 files, 123 passed, durability 9 passed, README check, held-out 120/120, and licence scan. Live HIP/CTKG plus adapter contracts recorded 17 passed. Mock demo remained C-17 `contradicted`.
-- This evidence is on pull request #1. The previous public `main` baseline was `0f9f40b`.
+- This evidence is on public `main` `9a6917e`.
