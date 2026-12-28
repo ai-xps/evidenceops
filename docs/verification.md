@@ -85,3 +85,22 @@ Live HIP on `127.0.0.1:8000` and CTKG on `127.0.0.1:8001` were unreachable on 23
 | Terraform `fmt -check`, `init -backend=false`, `validate` | succeeded with `enable_paid_resources=false`; OIDC resources remain count 0; no apply |
 
 Skipped tests are not counted as passed. Licensed RF2 and the local ACS map stay outside this repository. E11/E21-E23 remain open. The Ollama `native_model_demo.json` record was preserved.
+
+## 28 December 2026
+
+| Command | Outcome |
+| --- | --- |
+| `bash scripts/validate.sh` | passed earlier the same day; mock demo remained C-17 `contradicted` |
+| `uv run pytest -q tests/e2e/test_concurrent_review.py tests/e2e/test_review_lifecycle.py` | 8 passed |
+| `docker compose up -d postgres && uv run alembic upgrade head` | succeeded on port 5433 |
+| `EVIDENCEOPS_TEST_POSTGRES_URL=... uv run pytest -q` | 112 passed, 5 skipped |
+| live HIP/CTKG tests | not re-run in this Postgres pass |
+| later live HIP/CTKG re-run after services restarted | 5 passed |
+| `EVIDENCEOPS_TEST_POSTGRES_URL=... uv run pytest -q tests/integration/test_postgres_concurrent_review.py` | 1 passed |
+| `bash scripts/validate.sh` with Postgres URL | ruff passed; mypy 76 files; 119 passed; durability 7 passed; held-out 120/120 |
+| empty `partition_queries` | 422 after validation errors became JSON-serialisable |
+| later `bash scripts/validate.sh` with Postgres URL | ruff passed; mypy 76 files; 123 passed; durability 9 passed; held-out 120/120 |
+| live HIP/CTKG plus adapter contracts | 17 passed |
+| `uv run python scripts/demo.py` | C-17 `contradicted` |
+
+Public `main` remains `0f9f40b`. The concurrent-review increment, partition-query 422 fix, resume-durability commit, recovery tests, and mutation test are local and unpublished. AWS remains prepare-only.

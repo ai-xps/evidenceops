@@ -36,6 +36,23 @@ def test_rate_limit_returns_429(client, monkeypatch) -> None:
     get_settings.cache_clear()
 
 
+def test_empty_partition_query_returns_422(client) -> None:
+    response = client.post(
+        "/api/v1/tasks",
+        headers={
+            "Authorization": "Bearer local-analyst-token",
+            "Idempotency-Key": "empty-partition",
+        },
+        json={
+            "case_id": "SYN-042",
+            "question": "Review synthetic case SYN-042.",
+            "partition_queries": [""],
+        },
+    )
+    assert response.status_code == 422
+    assert response.json()["detail"]
+
+
 def test_metrics_include_latency_sli(client) -> None:
     client.get("/health/live")
     payload = client.get("/metrics").json()
